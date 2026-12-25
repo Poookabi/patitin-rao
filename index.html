@@ -578,7 +578,13 @@ const kimg=(i,c='k')=>`<img class="${c}" src="a/${Object.hasOwn(SI,i)?'k':'s'}-$
 const endH=m=>+m[3]||(m[4]==='00'?24:0),nice=s=>{const m=norm(s).match(HRS);return m?`${+m[1]}:${m[2]}–${endH(m)}:${m[4]}`:s};
 function shiftOf(s){ // the user's own shift by time or by code, else an icon that fits the start hour
   const v=norm(s),x=SH().find(x=>x.t===v)||(v&&SH().find(x=>x.n&&x.n.toLowerCase()===v.toLowerCase()));if(x)return x;
-  const m=v.match(HRS);return {i:!m?'bag':+m[1]<4||+m[1]>17?'night':+m[1]<8?'dawn':+m[1]<12?'sun':'cloud',t:v,n:''}}
+  const m=v.match(HRS);return {i:S.rv?.ic?.[v]||(!m?'bag':+m[1]<4||+m[1]>17?'night':+m[1]<8?'dawn':+m[1]<12?'sun':'cloud'),t:v,n:''}}
+function apart(days){ // the calendar shows icon + start hour, so new shifts that would look the same get an icon nobody uses yet: {time: icon}
+  const ic={},all=[...SH()],look=x=>x.i+x.t.slice(0,5),add=t=>{const x=shiftOf(t);if(HRS.test(x.t)&&!all.some(y=>y.t===x.t)){all.push(x);return x}};
+  for(const w of ['a','b'])for(const d in S.days[w])if(S.days[w][d]?.s==='work')add(S.days[w][d].t);
+  for(const t of [...new Set(Object.values(days).filter(x=>x.s==='work').map(x=>norm(x.t)))].sort()){const x=add(t);if(!x||!all.some(y=>y!==x&&look(y)===look(x)))continue;
+    const i=['clock','laptop','star','heart','paw','cafe','care'].find(i=>!all.some(y=>y.i===i));if(i&&SH().length+Object.keys(ic).length<12)x.i=ic[x.t]=i}
+  return ic}
 function hrsCell(s){const x=shiftOf(s),m=x.t.match(HRS),q=(h,n)=>+h+(n==='00'?'':':'+n);return [m?(m[2]!=='00'?'mm':m[4]!=='00'?'me':''):'',kimg(x.i)+(m?`<span>${q(m[1],m[2])}<u>–${q(endH(m),m[4])}</u></span>`:x.t?`<span>${esc(x.t.slice(0,5))}</span>`:'')]}
 const shOpts=(name,val,more)=>SH().map(x=>`<label><input type="radio" name="${name}" value="${x.t}" ${x.t===val?'checked':''}><span>${kimg(x.i)}${nice(x.t)}${x.n?`<small>${esc(x.n)}</small>`:''}</span></label>`).join('')+more;
 function saveShifts(patch,msg){ // {key: shift, or null to remove}; only what changed is sent, so a partner's edits survive
@@ -918,7 +924,7 @@ Reply with only JSON: {"status":"ok"|"choose"|"none","people":[string],"guessed"
     if(r?.status==='choose'&&Array.isArray(r.people)&&r.people.length)
       say(`<p><strong>ในรูปมีหลายคน ให้อ่านของใคร</strong></p><div class="chips" style="margin-top:8px">${r.people.slice(0,40).map(n=>`<button type="button" data-name="${esc(n)}">${esc(n)}</button>`).join('')}</div>`);
     else if(!Object.keys(days).length)say('อ่านวันจากรูปนี้ไม่ออก ลองครอบให้เห็นหัวตารางกับแถวชื่อชัด ๆ หรือบอกเพิ่มว่าเป็นเดือนอะไร');
-    else{S.rv={w:S.rw,days,guessed:!!r.guessed,sum:String(r.summary||'').slice(0,300)};say('');review();$('review').scrollIntoView({behavior:'smooth'})}
+    else{S.rv=null;S.rv={w:S.rw,days,ic:apart(days),guessed:!!r.guessed,sum:String(r.summary||'').slice(0,300)};say('');review();$('review').scrollIntoView({behavior:'smooth'})}
   }catch(e){const m={cancelled:'',}[e?.code];say(m??'อ่านไม่สำเร็จ กด “อ่านตาราง” อีกครั้ง')}
   ctl=null;$('stop').hidden=true;photoUI();
 }
@@ -938,7 +944,9 @@ $('review').onclick=e=>{const b=e.target.closest('button'),r=S.rv;if(!b||!r)retu
   else if(b.dataset.c){const d=b.dataset.c,o=['work','off','leave',''],x=r.days[d]||{s:'',t:''},s=o[(o.indexOf(x.s)+1)%4];if(s)r.days[d]={s,t:x.t||'',q:false};else r.days[d]={s:'',t:'',q:false};review();$('review').querySelector(`[data-c="${d}"]`)?.focus()}
   else if(b.dataset.shift){const n={};for(const d in r.days){const ym=ymAdd(d.slice(0,7),+b.dataset.shift);if(+d.slice(8)<=daysIn(ym))n[ym+d.slice(7)]=r.days[d]}r.days=n;r.guessed=false;review()}
   else if('no' in b.dataset){S.rv=null;review()}
-  else if('ok' in b.dataset)real(()=>{const m={};for(const d in r.days)m[d]=r.days[d];S.ym=Object.keys(m).sort()[0].slice(0,7);S.rv=null;review();location.hash='calendar';saveDays(r.w,m,'ลงตารางของ'+nmT(r.w)+'แล้ว')})};
+  else if('ok' in b.dataset)real(()=>{const m={};for(const d in r.days)m[d]=r.days[d];S.ym=Object.keys(m).sort()[0].slice(0,7);
+   const ic=Object.fromEntries(Object.entries(r.ic||{}).filter(([t])=>!SH().some(x=>x.t===t)&&Object.values(m).some(x=>x.s==='work'&&norm(x.t)===t)).map(([t,i])=>[shKey(t),{i,t,n:''}]));
+   S.rv=null;review();location.hash='calendar';if(Object.keys(ic).length)saveShifts(ic);saveDays(r.w,m,'ลงตารางของ'+nmT(r.w)+'แล้ว')})};
 function sampleRoster(){
   const ym=ymAdd(today().slice(0,7),1),n=daysIn(ym),c=document.createElement('canvas'),g=c.getContext('2d'),cw=44,x0=150;c.width=x0+cw*n+20;c.height=330;
   g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.fillStyle='#222';g.font='bold 26px Anuphan,sans-serif';g.fillText('ตารางกะ '+ymT(ym),20,40);g.textAlign='center';
