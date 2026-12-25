@@ -339,6 +339,20 @@ body[data-v=calendar][data-paint] nav{display:none}body[data-v=calendar][data-pa
 .bad{color:var(--ust)}.bad:empty{display:none}#r_in,#r_dv{display:grid;gap:14px}#r_in ol,.steps{margin:0;padding-left:1.3em;display:grid;gap:14px}#r_in ol{gap:6px}.steps li>*{margin-top:8px}.steps li>b{display:block;margin:0}.steps a.btn{text-decoration:none}
 .dv{list-style:none;margin:0;padding:0;display:grid;gap:10px}.dv li{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:12px 14px}.dv small{display:block;color:var(--muted);font-size:14px}
 .me2{border:0;cursor:pointer;justify-items:center}.me2 .ch{width:110px}dialog .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+/* guide */
+.gs{position:relative;height:190px;margin:-22px -22px 0;overflow:hidden;background:url(a/strip-day.webp) 40% 100%/auto 250%;display:flex;justify-content:center;align-items:center}[data-t=night] .gs{background-image:url(a/strip-night.webp)}
+.duo2{align-items:flex-end}.duo2 .ch{height:176px;margin:0 -6px -4px}[data-t=night] .gs .ch{filter:brightness(.82) saturate(.9)}
+.gx{position:sticky;top:-10px;z-index:4;justify-self:end;margin:-10px -10px -50px 0;background:var(--card);box-shadow:var(--soft)}
+.gx+.gs{margin-top:-38px}
+.gi{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:-7px}
+.gh{display:grid;gap:2px}dialog h2[tabindex]{outline:0}
+.gl{list-style:none;margin:0;padding:0;display:grid;gap:14px}.gl li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center}.gl b,.gl span{display:block}.gl span{line-height:1.45}
+.gn{list-style:none;counter-reset:n;margin:0;padding:0;display:grid;gap:12px}.gn li{counter-increment:n;position:relative;padding-left:42px;min-height:30px}.gn li::before{content:counter(n);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--a);color:#26364f;font:600 16px/30px var(--head);text-align:center}.gn small{display:block;font-size:14px;color:var(--muted)}.gn.sm{gap:8px}
+.app{display:grid;justify-items:center;gap:6px;font-size:15px;font-weight:600;color:#2c3f5e}.app img{border-radius:20px;box-shadow:0 6px 18px #2c3f5e40}[data-t=night] .app{color:#f4f2ff}
+.big{object-fit:contain}.g3{display:flex;gap:10px;margin:0!important}.gd{display:flex;flex-direction:column;align-items:center;width:88px;height:112px;padding-top:8px;border-radius:16px;overflow:hidden;line-height:1.3}.gd b{font-size:15px;max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gd small{font-size:14px}.gd .fc{width:50px!important}.gd.ging .fc{width:40px!important}
+.gt{display:grid;gap:10px}.gt button{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;text-align:left;font-weight:600;background:var(--card);border-radius:18px;padding:8px 14px}
+.who a.btn{text-decoration:none}
+@media(max-width:640px) and (max-height:700px){.gs{height:140px}.duo2 .ch{height:132px}}
 /* the web host's badge sits in the bottom corner on its free plan: keep the menu clear of it */
 @media(max-width:900px){body:has(#nl-badge-frame){padding-bottom:156px}body:has(#nl-badge-frame) nav{bottom:calc(60px + env(safe-area-inset-bottom)*.4)}body:has(#nl-badge-frame) #toast,body:has(#nl-badge-frame) #toast:popover-open{bottom:148px}body[data-paint]:has(#nl-badge-frame){padding-bottom:300px}body[data-paint]:has(#nl-badge-frame) #toast:popover-open{bottom:318px}body:has(#nl-badge-frame) .hero{min-height:clamp(540px,calc(100dvh - 60px),730px)}body:has(#nl-badge-frame):has(#note:not([hidden])) .hero{min-height:clamp(540px,calc(100dvh - 114px),730px)}body:has(#nl-badge-frame) .paint{bottom:58px;border-radius:26px}}
 </style>
@@ -799,14 +813,14 @@ const OPEN={
   const grab=()=>{for(const w of ['a','b'])m[w].name=$('n_'+w).value.trim();m.since=$('f_since').value};
   const who=(w,l)=>`<div class="who me"><button type="button" data-dress="${w}" aria-label="แต่งตัวละคร${l}">${pal(m[w],w)}</button><div class="form"><label class="f"><span class="row"><span class="dot" style="--c:var(--${w})"></span>${l}</span><input id="n_${w}" required maxlength="24" value="${esc(m[w].name)}" placeholder="ชื่อเล่น"></label><button type="button" class="btn soft" data-dress="${w}">แต่งตัวละคร</button></div></div>`;
   show(`<h2>คู่ของเรา</h2>${who('a','คนที่หนึ่ง')}${who('b','คนที่สอง')}<label class="f">คบกันตั้งแต่<small>ใช้นับวันและวันครบรอบ เว้นว่างได้</small><input type="date" id="f_since" max="${today()}" value="${esc(m.since)}"></label>
-  ${S.mode==='db'?'<div class="row"><button type="button" class="btn soft" id="r_inv">ชวนแฟน หรือเพิ่มเครื่อง</button><button type="button" class="btn soft" id="r_dev">เครื่องและกุญแจกู้คืน</button></div>':''}`,()=>{
+  ${S.mode==='db'?'<div class="row"><button type="button" class="btn soft" id="r_inv">ชวนแฟน หรือเพิ่มเครื่อง</button><button type="button" class="btn soft" id="r_dev">เครื่องและกุญแจกู้คืน</button><button type="button" class="btn soft" id="r_guide">คู่มือการใช้งาน</button></div>':''}`,()=>{
    grab();if(!m.a.name||!m.b.name)return false;const fresh=S.mode==='demo';
    if(S.mode==='demo'){const ex=S.sh?demo().me.shifts.map(x=>JSON.stringify(cleanSh([x])[0])):[],own=S.sh?S.me.shifts.filter(x=>!ex.includes(JSON.stringify(x))):[];
     S.mode=db?'db':'local';S.days={a:{},b:{}};S.plans={};S.st={};S.talk=[];S.me={a:m.a,b:m.b,since:m.since};if(own.length)S.me.shifts=cleanSh({...shMap(DEFS),...shMap(own)});
     write('couple/main',{...S.me,...(own.length?{shifts:shMap(S.me.shifts)}:{})})}
    else{const ch={};for(const k of ['a','b','since'])if(JSON.stringify(m[k])!==JSON.stringify(S.base?.[k]))ch[k]=m[k];S.me={...S.me,...ch};if(Object.keys(ch).length)write('couple/main',ch,'merge')}
    segs();draw();banner();const f=after;after=null;if(f)f();else if(fresh){open_('invite');return 'keep'}else toast('บันทึกแล้ว')});
-  if(S.mode==='db'){$('r_inv').onclick=()=>open_('invite');$('r_dev').onclick=()=>open_('devices')}
+  if(S.mode==='db'){$('r_inv').onclick=()=>open_('invite');$('r_dev').onclick=()=>open_('devices');$('r_guide').onclick=()=>open_('help')}
   dlg.querySelectorAll('[data-dress]').forEach(b=>b.onclick=()=>{grab();open_('look',[b.dataset.dress,m[b.dataset.dress],m])});
  },
  look(arg){ // dressing room: [who, look draft, setup draft or null]
@@ -923,6 +937,51 @@ function sampleRoster(){
   g.fillText('M = 07:00-15:00    A = 15:00-23:00    X = หยุด',24,300);c.toBlob(b=>take(new File([b],'roster.png',{type:'image/png'})));
 }
 
+/* ---- first-time guide (standalone site only) ---- */
+const UA=navigator.userAgent,INAPP=/\bLine\/|FBAN|FBAV|Instagram/i.test(UA),DROID=/Android/.test(UA);
+const seen=(k,v)=>{try{const o=JSON.parse(localStorage.getItem('our-guide'))||{};if(!v)return !!o[k];o[k]=1;localStorage.setItem('our-guide',JSON.stringify(o))}catch{return !v}};
+const G=d=>`<svg class="gi" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const GI={menu:G('<path d="M4 7h16M4 12h16M4 17h10"/>'),more:G('<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.6"/>'),dots:G('<path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="3.6"/>'),
+ share:G('<path d="M12 14.500V3M8 6.500 12 2.800l4 3.700M8.500 9.500H6.200A1.200 1.200 0 0 0 5 10.700v8.600a1.200 1.200 0 0 0 1.200 1.200h11.600a1.200 1.200 0 0 0 1.200-1.200v-8.600a1.200 1.200 0 0 0-1.200-1.200h-2.300"/>'),
+ add:G('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.500v7M8.500 12h7"/>')};
+const myLink=x=>location.origin+location.pathname.replace(/index\.html$/,'')+(x?'?openExternalBrowser=1':'')+(ROOM.code?'#join='+ROOM.code.replace(/[^\w]/g,''):'');
+const gduo=(a,b)=>`<div class="gs duo2">${pal(S.me?.a,'a',a)}${pal(S.me?.b,'b',b)}</div>`;
+const gicon='<div class="gs"><span class="app"><img src="icon-192.png" alt="" width="84" height="84">ปฏิทินของเรา</span></div>';
+const gl=l=>`<ul class="gl">${l.map(([i,b,t])=>`<li><img class="s" src="a/${i}.webp" alt="" width="44" height="44"><span><b>${b}</b>${t}</span></li>`).join('')}</ul>`;
+const outside=()=>`<div class="who"><strong>เปิดในเบราว์เซอร์ก่อน</strong><p class="small">หน้านี้เปิดอยู่ในแอปแชต ซึ่งเพิ่มลงหน้าจอโฮมไม่ได้</p><div class="row"><a class="btn" href="${esc(myLink(1))}">เปิดในเบราว์เซอร์</a><button type="button" class="btn soft" data-gl>คัดลอกลิงก์</button></div><p class="small muted">ถ้ากดแล้วไม่ออกไป ให้คัดลอกลิงก์ไปวางใน ${DROID?'Chrome':'Safari'}</p></div>`;
+const iosSteps=()=>`<ol class="gn">${/CriOS/.test(UA)?`<li>แตะปุ่มแชร์ ${GI.share} ที่แถบที่อยู่ของ Chrome</li>`:`<li>แตะปุ่มเมนู ${GI.menu} หรือ ${GI.more} ในแถบของ Safari แล้วแตะ <b>แชร์</b> ${GI.share}<small>ถ้าเห็นปุ่มแชร์อยู่แล้ว แตะได้เลย</small></li>`}
+ <li>เลื่อนลงแล้วแตะ <b>เพิ่มไปยังหน้าจอโฮม</b> ${GI.add}<small>ถ้าไม่เห็น เลื่อนลงล่างสุด แตะ "แก้ไขการทำงาน" แล้วเพิ่มเข้ามา</small></li>
+ <li>เปิดสวิตช์ <b>เปิดเป็นแอปหน้าเว็บ</b> แล้วแตะ <b>เพิ่ม</b></li><li>กลับไปหน้าจอโฮม แล้วเปิดจากไอคอนนี้ทุกครั้ง</li></ol>`;
+const droidSteps=()=>`<ol class="gn"><li>เปิดใน Chrome แล้วแตะเมนู ${GI.dots} มุมขวาบน</li><li>แตะ <b>เพิ่มลงในหน้าจอหลัก</b> หรือ <b>ติดตั้งแอป</b></li><li>เปิดจากไอคอนบนหน้าจอหลัก</li></ol>`;
+const PAGES={
+ hello:()=>[gduo('happy','love'),'ปฏิทินของเราสองคน',gl([['n-calendar','เห็นวันหยุดที่ตรงกัน','ลงตารางของทั้งคู่ไว้ที่เดียว'],['n-plans','นับถอยหลังถึงวันที่รอ','เดต ทริป หรือวันครบรอบ'],['s-heart','บอกความรู้สึกถึงกัน','ส่งข้อความพร้อมท่าทางของตัวละคร']])+'<p class="muted small">ที่เห็นอยู่หลังหน้านี้เป็นข้อมูลตัวอย่าง ลองกดเล่นได้</p>'],
+ install:all=>[gicon,all?'เพิ่มลงหน้าจอโฮม':DROID?'เพิ่มลงหน้าจอหลัก':'เพิ่มลงหน้าจอโฮมของ iPhone',(INAPP?outside():'')+(all?`<h3>iPhone</h3>${iosSteps()}<h3>Android</h3>${droidSteps()}`:(DROID?droidSteps():iosSteps()))+(DROID&&!all?'':`<p class="muted small">Safari กับแอปบนหน้าจอโฮมจำห้องแยกกัน ${all?'ถ้าใช้ใน Safari อยู่แล้ว ไปที่ตั้งค่า แตะ "ชวนแฟน หรือเพิ่มเครื่อง" แล้วเอารหัสไปใส่ในแอป':'เพิ่มก่อน แล้วค่อยใส่รหัสในแอป'}</p>`)],
+ toapp:()=>[gicon,'ไปต่อในแอป',`<p>ปิด Safari แล้วเปิด "ปฏิทินของเรา" จากหน้าจอโฮม คู่มือจะขึ้นต่อให้ในนั้น</p>${ROOM.code?`<div class="who"><strong>รหัสจากแฟน</strong><p class="code">${esc(four(ROOM.code.replace(/[^\w]/g,'')))}</p><button type="button" class="btn soft" data-gc>คัดลอกรหัส</button><p class="small muted">เอาไปใส่ในแอปที่เพิ่งเพิ่ม</p></div>`:''}<div class="row"><button type="button" class="btn soft" data-gs>ไม่เพิ่ม ใช้ใน Safari ต่อ</button></div>`],
+ room:all=>[gduo('hug','hug'),'เชื่อมสองเครื่องเข้าด้วยกัน',(ROOM.code&&!all?'':'<div class="who"><strong>คนที่เปิดห้อง</strong><ol class="gn sm"><li>ใส่รหัสเริ่มต้น</li><li>เก็บกุญแจกู้คืนที่ขึ้นมา เผื่อเปลี่ยนเครื่อง</li><li>ตั้งชื่อและเลือกตัวละครของทั้งคู่</li><li>ส่งรหัสเชิญให้แฟน</li></ol></div>')+`<div class="who"><strong>คนที่ได้รหัสจากแฟน</strong><ol class="gn sm"><li>ใส่รหัสเชิญ ใช้ได้ 24 ชั่วโมง</li><li>เลือกว่าเครื่องนี้เป็นของใคร</li></ol></div>`],
+ days:()=>[gduo('',''),'ลงวันทำงานและวันหยุด',gl([['n-calendar','แตะวันในหน้าปฏิทิน','เลือกทำงาน หยุด หรือลา แล้วใส่เวลาทำงานได้'],['s-star','ลงหลายวันพร้อมกัน','แตะ "ลงหลายวัน" เลือกชนิด แล้วแตะวันไปเรื่อยๆ'],['k-clock','ตั้งเวลาทำงานเอง','แตะรูปนาฬิกาในหน้าปฏิทิน เช่น <span style="display:inline;white-space:nowrap">10:00-20:00</span>']])],
+ photo:()=>['<div class="gs"><img class="big" src="a/n-photo.webp" alt="" width="120" height="120"></div>','ให้ AI อ่านตารางจากรูป','<ol class="gn"><li>เปิดหน้า <b>ใส่จากรูป</b> เลือกว่าเป็นตารางของใคร แล้วแตะ <b>เริ่มอ่านตาราง</b></li><li>คัดลอกคำสั่ง ไปวางใน Claude, ChatGPT หรือ Gemini ที่ใช้อยู่ พร้อมแนบรูปตาราง</li><li>คัดลอกคำตอบกลับมาวาง</li><li>ตรวจวันให้ตรงกับรูป แล้วแตะ <b>บันทึกลงปฏิทิน</b></li></ol>'],
+ match:()=>['<div class="gs"><div class="fort g3">'+[['A',face('a'),nm('a')],['B',face('b'),nm('b')],['ging',face('a')+face('b'),'ทั้งคู่']].map(([c,f,l])=>`<span class="gd ${c}"><b>${esc(l)}</b><small>หยุด</small><div>${f}</div></span>`).join('')+'</div></div>','วันหยุดที่ตรงกันและแผน',gl([['s-heart','ลายตารางสีชมพูคือหยุดตรงกัน','ดูสองอาทิตย์ข้างหน้าได้ที่หน้า "เรา"'],['n-plans','แตะ "เพิ่มแผน"','แผนที่ใกล้ที่สุดจะนับถอยหลังบนหน้าแรก']])],
+ talk:()=>[gduo('shy','love'),'บอกความรู้สึกถึงกัน',gl([['s-heart','แตะตัวละครบนหน้าแรก','เลือกอารมณ์ พิมพ์ข้อความหรืออีโมจิ แล้วกดส่ง'],['n-set','แต่งตัวละคร','แตะรูปตั้งค่ามุมขวาบน เปลี่ยนสายพันธุ์ ของตกแต่ง และสีได้'],['n-home','เปิดคู่มือนี้อีกครั้ง','อยู่ในหน้าตั้งค่าเดียวกัน']])]};
+const TOPICS=[['install','s-star','เพิ่มลงหน้าจอโฮม'],['room','s-heart','เปิดห้องและชวนแฟน'],['days','n-calendar','ลงวันทำงานและวันหยุด'],['photo','n-photo','ให้ AI อ่านตารางจากรูป'],['match','n-plans','วันหยุดที่ตรงกันและแผน'],['talk','n-home','ข้อความและตัวละคร']];
+Object.assign(OPEN,{
+ guide([l,i,from]){ // l: page names; from: opened out of the list of topics
+  const k=l[i],[top,h,body]=PAGES[k](from),last=i===l.length-1;
+  const next=()=>{if(from)return open_('help');if(!last)return open_('guide',[l,i+1]);if(l===TOUR||k==='toapp')return close_();open_('start')};
+  show(`<button type="button" class="icon gx" data-x aria-label="ปิดคู่มือ">${G('<path d="M6 6l12 12M18 6 6 18"/>')}</button>${top}<div class="gh">${l.length>1?`<p class="muted small">${i+1} จาก ${l.length}</p>`:''}<h2 tabindex="-1">${h}</h2></div>${body}`,()=>{next();return 'keep'});
+  const [go,x]=dlg.querySelectorAll('.act button');go.textContent=from?'ดูเรื่องอื่น':!last?'ต่อไป':l===TOUR?'เริ่มใช้เลย':k==='toapp'?'เข้าใจแล้ว':'ใส่รหัส';
+  if(i){delete x.dataset.x;x.textContent='ย้อนกลับ';x.onclick=()=>open_('guide',[l,i-1])}else x.textContent=from?'ปิด':'ข้าม';
+  dlg.querySelectorAll('[data-gl]').forEach(b=>b.onclick=()=>copy(myLink()));
+  dlg.querySelectorAll('[data-gc]').forEach(b=>b.onclick=()=>copy(four(ROOM.code.replace(/[^\w]/g,''))));
+  dlg.querySelectorAll('[data-gs]').forEach(b=>b.onclick=()=>open_('guide',[['room'],0]));
+  dlg.querySelector('h2').focus({preventScroll:true})},
+ help(){
+  show(`<h2 tabindex="-1">คู่มือการใช้งาน</h2><div class="gt">${TOPICS.map(([k,i,t])=>`<button type="button" data-g="${k}"><img class="s" src="a/${i}.webp" alt="" width="44" height="44">${t}</button>`).join('')}</div>`,null);
+  dlg.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>open_('guide',[[b.dataset.g],0,1]));dlg.querySelector('h2').focus({preventScroll:true})}});
+const TOUR=['days','photo','match','talk'];
+const firstTime=()=>{if(!INAPP)seen('a',1);open_('guide',[ROOM.home?['room']:ROOM.phone?['hello','install','toapp']:DROID?['hello','install','room']:['hello','room'],0])};
+{ // once this phone is in a room and nothing else is on screen, show how to use it
+ let calm=0;const t=setInterval(()=>{if(seen('b'))return clearInterval(t);if(S.mode!=='db'||dlg.open||S.paint||document.hidden){calm=0;return}
+  if(++calm>3){clearInterval(t);seen('b',1);open_('guide',[TOUR,0])}},300)}
 /* ---- rooms: joining, inviting, devices (standalone site only) ---- */
 const upNext=v=>{try{if(v)return sessionStorage.setItem('our-next',v);const x=sessionStorage.getItem('our-next');sessionStorage.removeItem('our-next');return x}catch{return null}};
 const four=c=>c.replace(/(.{4})(?=.)/g,'$1-');
@@ -931,18 +990,18 @@ const copy=async t=>{try{await navigator.clipboard.writeText(t);toast('คัด
 ROOM.say=toast;
 Object.assign(OPEN,{
  start(){
-  show(`<h2>เริ่มใช้ของเรา</h2>${ROOM.phone&&!ROOM.home?`<div class="who"><strong>เพิ่มลงหน้าจอโฮมก่อน</strong><p class="small">แตะปุ่มแชร์ของ Safari แล้วเลือก "เพิ่มไปยังหน้าจอโฮม" จากนั้นเปิดจากไอคอนแล้วใส่รหัสในนั้น เพราะ Safari กับแอปบนหน้าจอโฮมจำห้องแยกกัน</p></div>`:''}
-  <label class="f">ใส่รหัส<small>รหัสจากแฟน รหัสเริ่มห้องใหม่ หรือกุญแจกู้คืน</small><input id="r_code" required maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(ROOM.code||'')}"></label><p id="r_why" class="bad" role="alert"></p>`,()=>{
+  show(`<h2>เริ่มใช้ของเรา</h2>${ROOM.phone&&!ROOM.home?`<div class="who"><strong>เพิ่มลงหน้าจอโฮมก่อน</strong><p class="small">แล้วเปิดจากไอคอนเพื่อใส่รหัสในนั้น เพราะ Safari กับแอปบนหน้าจอโฮมจำห้องแยกกัน</p><div class="row"><button type="button" class="btn soft" id="r_home">ดูวิธีเพิ่ม</button></div></div>`:''}
+  <label class="f">ใส่รหัส<small>รหัสจากแฟน รหัสเริ่มห้องใหม่ หรือกุญแจกู้คืน</small><input id="r_code" required maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(ROOM.code||'')}"></label><p id="r_why" class="bad" role="alert"></p><div class="row"><button type="button" class="btn soft" id="r_help">คู่มือการใช้งาน</button></div>`,()=>{
    const c=$('r_code').value.replace(/[^a-z0-9]/gi,''),b=dlg.querySelector('.act .btn');if(!c)return false;b.disabled=true;$('r_why').textContent='';
    (c.length===10?ROOM.create(c):ROOM.join(c)).then(r=>{ROOM.code='';if(r.key){mine('a');open_('key',[r.key,1])}else{upNext('who');location.reload()}})
     .catch(e=>{b.disabled=false;$('r_why').textContent=why(e)});return 'keep'});
-  dlg.querySelector('.act .btn').textContent='ไปต่อ'},
+  dlg.querySelector('.act .btn').textContent='ไปต่อ';$('r_help').onclick=()=>open_('help');if($('r_home'))$('r_home').onclick=()=>open_('guide',[['install','toapp'],0])},
  key([k,first]){
   show(`<h2>กุญแจกู้คืน</h2><p>ถ้าเครื่องหายหรือล้างข้อมูล ใช้กุญแจนี้เปิดห้องเดิมได้ จดหรือแคปหน้าจอเก็บไว้ แอปจะไม่แสดงซ้ำ</p><p class="code">${four(k)}</p><p class="muted small">ใครมีกุญแจนี้จะเข้าห้องของเราได้ อย่าส่งให้คนอื่น</p><button type="button" class="btn soft" id="r_copy">คัดลอกกุญแจ</button>`,first?()=>{}:null,null,first?null:()=>open_('devices'));if(first)dlg.addEventListener('close',()=>{upNext('setup');location.reload()},{once:true});
   $('r_copy').onclick=()=>copy(four(k));const [a,x]=dlg.querySelectorAll('.act button');if(first){a.textContent='เก็บแล้ว ไปต่อ';x.hidden=true}},
  invite(){
   show('<h2>ชวนแฟน หรือเพิ่มเครื่อง</h2><div id="r_in"><p class="muted">กำลังสร้างรหัส</p></div>',null);
-  ROOM.ask('link').then(r=>{const e=$('r_in');if(!e)return;const l=location.origin+location.pathname.replace(/index\.html$/,'')+'#join='+r.code;
+  ROOM.ask('link').then(r=>{const e=$('r_in');if(!e)return;const l=location.origin+location.pathname.replace(/index\.html$/,'')+'?openExternalBrowser=1#join='+r.code; // LINE opens links with this in the phone's own browser
    e.innerHTML=`<p class="code">${four(r.code)}</p><p class="muted small">ใช้ได้ 24 ชั่วโมง ไม่เกิน 4 ครั้ง สร้างรหัสใหม่เมื่อไรรหัสเก่าจะใช้ไม่ได้</p><div class="row"><button type="button" class="btn" id="r_send">ส่งลิงก์</button><button type="button" class="btn soft" id="r_copy">คัดลอกรหัส</button></div><ol class="small"><li>เปิดลิงก์ใน Safari แล้วเพิ่มลงหน้าจอโฮม</li><li>เปิดจากไอคอน แตะ "เริ่มใช้ของเรา" แล้วใส่รหัสนี้</li><li>เลือกว่าเครื่องนั้นเป็นของใคร</li></ol>`;
    $('r_copy').onclick=()=>copy(four(r.code));$('r_send').onclick=()=>navigator.share?navigator.share({title:'ปฏิทินของเรา',text:'มาใช้ปฏิทินด้วยกัน รหัส '+four(r.code),url:l}).catch(()=>{}):copy(l+' รหัส '+four(r.code))})
   .catch(e=>{const x=$('r_in');if(x)x.innerHTML=`<p class="bad">${why(e)}</p>`})},
@@ -975,7 +1034,7 @@ ROOM.byHand=(q,{signal})=>new Promise((yes,no)=>{
  const n=upNext();let gone=null;try{gone=sessionStorage.getItem('our-gone');sessionStorage.removeItem('our-gone')}catch{}
  const go=setInterval(()=>{if(S.mode==='load'||S.mode==='wait')return;clearInterval(go);
   if(gone)toast('เครื่องนี้ออกจากห้องแล้ว');
-  if(!ROOM.on())return ROOM.code&&open_('start');
+  if(!ROOM.on())return gone||seen('a')?ROOM.code&&open_('start'):firstTime();
   if(ROOM.code){ROOM.code='';toast('เครื่องนี้อยู่ในห้องแล้ว')}
   if(S.mode==='demo'&&n)open_('setup');else if(n==='who')open_('who')},120)}
 

@@ -67,5 +67,5 @@ window.ROOM={on:()=>!!me,home,phone:/iPhone|iPad/.test(label),waiting:()=>out.le
   ask:(f,a)=>rpc(f,{token:me.token,...a}),
   leave:async()=>{await rpc('unlink',{token:me.token});gone()},erase:async()=>{await rpc('erase',{token:me.token});gone()}};
 window.claude={use:async n=>n==='sample'?sample:me&&n==='db'?(wake(),{doc,collection,joins:true}):null};
-const h=location.hash.match(/^#join=([\w-]+)/);if(h){ROOM.code=h[1];history.replaceState(null,'','#home')}
+const h=location.hash.match(/^#join=([\w-]+)/);if(h){ROOM.code=h[1];history.replaceState(null,'',location.pathname+'#home')}
 }
