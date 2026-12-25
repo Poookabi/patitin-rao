@@ -49,8 +49,8 @@ button{cursor:pointer;border:0;background:none;min-height:44px}
 .ch .bl{position:absolute;inset:0;background:0 0/100% 100% no-repeat;opacity:0;animation:blink 5.2s infinite}
 @keyframes blink{0%,95%{opacity:0}96%,98.500%{opacity:1}99.500%{opacity:0}}
 .fc{display:inline-block;flex:none;width:34px;aspect-ratio:360/312;position:relative;overflow:hidden}
-.fc .ch{position:absolute;width:191.700%;left:-33.400%;top:-48%}.fc.mid .ch{width:145%;left:-13%;top:-12.100%}.fc.tall .ch{width:132%;left:-7.600%;top:-2.200%}
-.bars .fc .ch{top:-37.500%}.bars .fc.mid .ch{top:-8.800%}.bars .fc.tall .ch{top:-1.500%}
+.fc .ch{position:absolute;width:191.700%;left:-33.400%;top:-48%}.fc.mid .ch{width:145%;left:-13%;top:-12.100%}.fc.n .ch{width:calc(69000%/var(--w));left:calc(50% - 30000%/var(--w));top:calc(-115.380%*var(--y)/var(--w))}
+.bars .fc .ch{top:-37.500%}.bars .fc.mid .ch{top:-8.800%}.bars .fc.n .ch{top:calc(6% - 100%*var(--y)/var(--w))}
 .fc+.fc{margin-left:-.35em}
 
 /* moods: a face, something to hug, a little weather and a way of moving */
@@ -59,10 +59,13 @@ button{cursor:pointer;border:0;background:none;min-height:44px}
 .hd{width:calc(var(--s)*46.377%);left:calc(43.478% - var(--s)*23.188%);top:calc(var(--y)*1% - var(--s)*20%);filter:drop-shadow(0 .3em .3em #4b3a6b66)}
 /* a held thing sits between two painted layers: the body without its own front legs, then the arms around it */
 .am{position:absolute;left:8.696%;top:57.500%;width:69.565%;height:33.750%;background:url(a/arms3.webp) calc(var(--c)*12.500%) calc(var(--r)*7.6923%)/900% 1400%}.am.by{top:62.500%}
+.pw{position:absolute;inset:0;background:0 0/100% 100% no-repeat}
 .ef{background-position-y:100%;width:31%;left:66%;top:-3%;animation:bob 2.6s ease-in-out infinite}.ef.i3{width:46%;left:21%;top:-13%}.ef.i2{left:70%;top:22%}
 .ef.ht{background:url(a/s-heart.webp) 50%/contain no-repeat;width:21%;left:68%;top:2%}.ef.ht+.ef.ht{width:14%;left:84%;top:-7%;animation-delay:-1.3s}
 .ef.i0{left:60%;top:1%}.mv-turn .ef{left:60%;top:13%;width:25%}
 .pal:has(.bub:not(.no)) .ef.i3{left:64%;top:4%;width:32%}.pal:has(.bub:not(.no)) .ef.ht{top:15%;left:70%}.pal:has(.bub:not(.no)) .ef.ht+.ef.ht{top:7%;left:83%}
+/* the one on the left keeps the weather on the outer side, clear of the partner's face and words */
+.pal.a .ch:not(.mv-turn) .ef:not(.i3){left:-7%;top:13%;width:26%}.pal.a .ch .ef.ht:not(.i3){left:2%;top:13%;width:18%}.pal.a .ch .ef.ht+.ef.ht:not(.i3){left:-8%;top:24%;width:13%}
 .mv-hop{animation:hop 1.15s ease-in-out infinite}@keyframes hop{0%,100%{translate:0 0;scale:1.040 .95}45%{translate:0 -7%;scale:.98 1.030}}
 .mv-nod{animation:nod 1.7s ease-in-out infinite}@keyframes nod{50%{scale:1.020 .97}}
 .mv-sway{animation:sway 2.8s ease-in-out infinite}@keyframes sway{0%,100%{rotate:-3.500deg}50%{rotate:3.500deg}}
@@ -447,10 +450,10 @@ const BREED={
  dog:{golden:'โกลเดน',shiba:'ชิบะ',husky:'ฮัสกี้',poodle:'พุดเดิล',corgi:'คอร์กี้',pug:'ปั๊ก',beagle:'บีเกิล',pom:'ปอม',dachshund:'ดัชชุน'},
  rabbit:{white:'ขาว',brown:'น้ำตาล',grey:'เทา',lop:'หูตก',dutch:'ดัตช์'},
  bear:{brown:'น้ำตาล',polar:'หมีขาว',panda:'แพนด้า',honey:'หมีน้ำผึ้ง',koala:'โคอาล่า'},
- hamster:{gold:'ทอง',grey:'เทา',cream:'ครีม'},
+ hamster:{gold:'ทอง',grey:'เทา',cream:'ครีม',chip:'ชิปมังก์'},
  penguin:{navy:'กรมท่า',sky:'ฟ้า',grey:'ลูกเพนกวิน',rock:'คิ้วเหลือง'}};
 const SKIN=['#fbdcc4','#f0c199','#cf9768','#96633f'],HAIR=['#372c36','#7d4d31','#dfa850','#c65d3e','#f293b3','#6ea9de','#a7a9b8'];
-const STYLE={short:'สั้น',side:'ปัดข้าง',bob:'บ๊อบ',long:'ยาว',bun:'มวย',tails:'แกละ',curly:'หยิก'};
+const STYLE={short:'สั้น',side:'ปัดข้าง',bob:'บ๊อบ',long:'ยาว',bun:'มวย',tails:'แกละ',curly:'หยิก',wavy:'ลอน',spiky:'ฟู'};
 const ACC={none:'ไม่ใส่',bow:'โบว์',flower:'ดอกไม้',glasses:'แว่น',hat:'หมวกไหมพรม',crown:'มงกุฎ',phones:'หูฟัง'};
 const TINT=['#f58ea6','#e2566a','#f5a262','#f6c552','#8fd0a8','#7db4ec','#b79be6','#fdf8f3','#a87450','#514a58'],TINTS=['ชมพู','แดง','ส้ม','เหลืองทอง','เขียวมิ้นต์','ฟ้า','ม่วง','ขาว','น้ำตาล','ดำ'],OWN={bow:0,flower:7,glasses:8,hat:0,crown:3,phones:0};
 const tint=o=>Number.isInteger(o.ac)&&o.ac>=0&&o.ac<TINT.length?o.ac:OWN[o.acc]??0; // the colour someone chose, or the one the thing is painted in at first
@@ -476,48 +479,58 @@ const FIT={orange:'-29 53 1000 1000 -24 42 1000 1000 28 30 940 940 -26 37 1060 1
  beagle:'-29 47 1000 1000 -24 33 1000 1000 -31 -65 1076 1076 -26 -6 1060 1030 0 -23 1000 1000 0 5 1000 994',
  dachshund:'-29 74 1000 1000 -24 63 1000 1000 11 -7 980 980 -26 24 1060 1030 0 7 1000 1000 0 50 1000 925',
  pom:'-29 26 1000 1000 -24 33 1000 1000 11 37 980 980 -26 8 1060 1030 0 -9 1000 1000 0 -4 1000 1100',
- rabbit2_white:'-54 17 1000 1000 -32 -24 1000 1000 10 -7 983 983 -26 -12 1060 1030 0 -29 1000 1000 0 -23 1000 1100',
- rabbit2_brown:'-54 17 1000 1000 -32 -24 1000 1000 10 -7 983 983 -26 -12 1060 1030 0 -29 1000 1000 0 -23 1000 1100',
- rabbit2_grey:'-54 17 1000 1000 -32 -24 1000 1000 10 -7 983 983 -26 -12 1060 1030 0 -29 1000 1000 0 -23 1000 1100',
- rabbit2_lop:'-29 30 1000 1000 -24 28 1000 1000 10 -7 983 983 -26 -8 1060 1030 0 -25 1000 1000 0 -20 1000 1100',
- rabbit2_dutch:'-54 17 1000 1000 -32 -24 1000 1000 10 -7 983 983 -26 -12 1060 1030 0 -29 1000 1000 0 -23 1000 1100',
- bear2_brown:'-29 3 1000 1000 -24 6 1000 1000 10 -7 983 983 -26 -13 1060 1030 0 -30 1000 1000 0 -25 1000 1100',
- bear2_polar:'-29 3 1000 1000 -24 6 1000 1000 10 -7 983 983 -26 -13 1060 1030 0 -30 1000 1000 0 -25 1000 1100',
- bear2_panda:'-29 3 1000 1000 -24 6 1000 1000 10 -7 983 983 -26 -13 1060 1030 0 -30 1000 1000 0 -25 1000 1100',
- bear2_honey:'-29 3 1000 1000 -24 6 1000 1000 10 -7 983 983 -26 -13 1060 1030 0 -30 1000 1000 0 -25 1000 1100',
- bear2_koala:'-29 15 1000 1000 -24 22 1000 1000 10 -7 983 983 -26 -12 1060 1030 0 -29 1000 1000 0 -23 1000 1100',
- hamster2_gold:'-29 10 1000 1000 -24 12 1000 1000 10 -7 983 983 -26 -8 1060 1030 0 -25 1000 1000 0 -20 1000 1100',
- hamster2_grey:'-29 10 1000 1000 -24 12 1000 1000 10 -7 983 983 -26 -8 1060 1030 0 -25 1000 1000 0 -20 1000 1100',
- hamster2_cream:'-29 10 1000 1000 -24 12 1000 1000 10 -7 983 983 -26 -8 1060 1030 0 -25 1000 1000 0 -20 1000 1100',
- penguin2_navy:'-29 31 1000 1000 -24 17 1000 1000 10 -7 983 983 -26 -17 1060 1030 0 -34 1000 1000 0 -29 1000 1100',
- penguin2_sky:'-29 31 1000 1000 -24 17 1000 1000 10 -7 983 983 -26 -17 1060 1030 0 -34 1000 1000 0 -29 1000 1100',
- penguin2_grey:'-29 31 1000 1000 -24 17 1000 1000 10 -7 983 983 -26 -17 1060 1030 0 -34 1000 1000 0 -29 1000 1100',
- penguin2_rock:'-29 30 1000 1000 -24 17 1000 1000 10 -7 983 983 -26 -17 1060 1030 0 -34 1000 1000 0 -29 1000 1100',
- hair_short:'-37 38 1000 1000 -24 19 1000 1000 2 8 1000 1000 -26 -22 1060 1030 0 -39 1000 1000 0 -34 1000 1100',
- hair_side:'-46 31 1000 1000 -24 19 1000 1000 2 8 1000 1000 -26 -22 1060 1030 0 -39 1000 1000 0 -34 1000 1100',
- hair_bob:'-37 38 1000 1000 -24 19 1000 1000 2 8 1000 1000 -26 -22 1060 1030 0 -39 1000 1000 -22 -34 1050 1100',
- hair_long:'-37 38 1000 1000 -24 19 1000 1000 2 8 1000 1000 -26 -22 1060 1030 0 -39 1000 1000 -22 -34 1050 1100',
- hair_bun:'-37 38 1000 1000 -24 19 1000 1000 2 8 1000 1000 -26 -38 1060 1030 0 -55 1000 1000 0 -50 1000 1100',
- hair_tails:'-37 38 1000 1000 -24 19 1000 1000 2 8 1000 1000 -26 -22 1060 1030 0 -39 1000 1000 0 -34 1000 1100',
- hair_curly:'-29 -26 1000 1000 -24 -42 1000 1000 2 8 1000 1000 -26 -44 1060 1030 0 -98 1000 1000 -44 -93 1100 1100'};
+ rabbit3_white:'-54 206 1000 1000 -32 110 1000 1000 4 98 997 997 -26 124 1060 1030 0 107 1000 1000 0 136 1000 991',
+ rabbit3_brown:'-54 201 1000 1000 -24 115 1000 1000 -12 87 1033 1033 -26 129 1060 1030 0 112 1000 1000 0 140 1000 991',
+ rabbit3_grey:'-54 201 1000 1000 -32 115 1000 1000 -13 86 1036 1036 -26 129 1060 1030 0 112 1000 1000 0 140 1000 991',
+ rabbit3_lop:'-29 153 1000 1000 -24 128 1000 1000 -70 10 1168 1168 -26 81 1060 1030 0 64 1000 1000 0 70 1000 1100',
+ rabbit3_dutch:'-29 122 1000 1000 -24 110 1000 1000 -29 64 1073 1073 -26 122 1060 1030 0 105 1000 1000 0 134 1000 991',
+ hamster3_gold:'-29 104 1000 1000 -24 104 1000 1000 -43 26 1104 1104 -26 87 1060 1030 0 70 1000 1000 0 85 1000 1051',
+ hamster3_grey:'-29 97 1000 1000 -24 97 1000 1000 -43 13 1104 1104 -26 80 1060 1030 0 62 1000 1000 0 85 1000 1021',
+ hamster3_cream:'-29 101 1000 1000 -24 101 1000 1000 -66 0 1158 1158 -26 81 1060 1030 0 64 1000 1000 0 78 1000 1060',
+ hamster3_chip:'-29 94 1000 1000 -24 87 1000 1000 -61 2 1145 1145 -26 74 1060 1030 0 57 1000 1000 0 66 1000 1084',
+ bear3_brown:'-29 35 1000 1000 -24 35 1000 1000 -144 -113 1338 1338 -26 17 1060 1030 0 0 1000 1000 0 5 1000 1100',
+ bear3_polar:'-29 28 1000 1000 -24 33 1000 1000 -120 -96 1284 1284 -26 10 1060 1030 0 -7 1000 1000 0 -2 1000 1100',
+ bear3_panda:'-29 33 1000 1000 -24 42 1000 1000 -115 -79 1272 1272 -26 15 1060 1030 0 -2 1000 1000 0 3 1000 1100',
+ bear3_honey:'-29 42 1000 1000 -24 54 1000 1000 -145 -101 1340 1340 -26 24 1060 1030 0 7 1000 1000 0 12 1000 1100',
+ bear3_koala:'-29 131 1000 1000 -24 137 1000 1000 -81 26 1192 1192 -26 112 1060 1030 0 95 1000 1000 0 100 1000 1100',
+ penguin3_navy:'-29 67 1000 1000 -24 53 1000 1000 -145 -86 1340 1340 -26 20 1060 1030 0 4 1000 1000 0 9 1000 1100',
+ penguin3_sky:'-29 67 1000 1000 -24 49 1000 1000 -138 -92 1325 1325 -26 17 1060 1030 0 0 1000 1000 0 5 1000 1100',
+ penguin3_grey:'-29 70 1000 1000 -24 54 1000 1000 -145 -102 1340 1340 -26 19 1060 1030 0 2 1000 1000 0 7 1000 1100',
+ penguin3_rock:'-29 53 1000 1000 -24 47 1000 1000 -145 -114 1340 1340 -26 15 1060 1030 0 -2 1000 1000 0 3 1000 1100',
+ hair_short:'-29 53 1000 1000 -24 26 1000 1000 -43 18 1104 1104 -26 -20 1060 1030 0 -38 1000 1000 0 -32 1000 1100',
+ hair_side:'-29 63 1000 1000 -49 26 1000 1000 -43 18 1104 1104 -26 -24 1060 1030 0 -41 1000 1000 0 -36 1000 1100',
+ hair_bob:'-29 56 1000 1000 -24 31 1000 1000 -43 18 1104 1104 -26 -10 1060 1030 0 -27 1000 1000 -22 -22 1050 1100',
+ hair_long:'-37 53 1000 1000 -24 31 1000 1000 -43 18 1104 1104 -26 -13 1060 1030 0 -30 1000 1000 -22 -25 1050 1100',
+ hair_bun:'-37 47 1000 1000 -24 30 1000 1000 -43 18 1104 1104 -26 -22 1060 1030 0 -39 1000 1000 0 -34 1000 1100',
+ hair_tails:'-29 51 1000 1000 -24 26 1000 1000 -43 18 1104 1104 -26 -17 1060 1030 0 -34 1000 1000 0 -29 1000 1100',
+ hair_curly:'-29 31 1000 1000 -24 24 1000 1000 -43 18 1104 1104 -26 -4 1060 1030 0 -59 1000 1000 -44 -54 1100 1100',
+ hair_wavy:'-46 56 1000 1000 -24 40 1000 1000 -43 18 1104 1104 -26 -6 1060 1030 0 -23 1000 1000 0 -18 1000 1100',
+ hair_spiky:'-37 24 1000 1000 -24 22 1000 1000 -43 18 1104 1104 -26 -33 1060 1030 0 -50 1000 1000 0 -45 1000 1100'};
 const seat=(id,acc,c)=>{const [l,t,w,h]=FIT[id].split(' ').slice(Object.keys(OWN).indexOf(acc)*4).map(v=>v/1000),r=v=>+(v*100).toFixed(3)+'%';return [r(10*w)+' '+r(.45*h),r((l-c*w)/(1-10*w))+' '+r((t+.05*h)/(1-.45*h))]};
 const url=(l,e)=>{ // -e is a sheet of nine faces, ac- and -s are sheets of ten colours (name~colour); the rest fill the frame
-  const x=l.map(n=>{const [f,c,id]=n.split('~');return c?[f,...(f.endsWith('-s')?['1000% 37.5%',c*100/9+'% 68.571%']:seat(id,f.slice(3),+c))]:n.endsWith('-e')?[f,'900% 25%',e*12.5+'% 41.667%']:[f,'100% 100%','0 0']});
+  const x=l.map(n=>{const [f,c,id]=n.split('~');const g=/3_|^doll/.test(n);return c?[f,...(f.endsWith('-s')?g?['1000% 31.25%',c*100/9+'% 81.818%']:['1000% 37.5%',c*100/9+'% 68.571%']:seat(id,f.slice(3),+c))]:n.endsWith('-e')?[f,...(g?['900% 28.75%',e*12.5+'% 50.877%']:['900% 25%',e*12.5+'% 41.667%'])]:[f,'100% 100%','0 0']});
   return `background-image:${x.map(n=>`url(a/${n[0]}.webp)`).join(',')};background-size:${x.map(n=>n[1]).join(',')};background-position:${x.map(n=>n[2]).join(',')}`};
 /* moods: f = frame on the character's face sheet, h = what it hugs [picture, size, height, 0 hugging or 1 holding from below], e = effect (0-4 on the sheet, 5 hearts), m = movement */
 const MOOD={'':{l:'ปกติ'},happy:{l:'ดีใจ',f:0,e:4,m:'hop'},love:{l:'รักนะ',f:1,h:[0,.8,76.25,0],e:5,m:'sway'},miss:{l:'คิดถึง',f:2,h:[1,.86,76.25,0],e:5,m:'lean'},hug:{l:'ขอกอดหน่อย',f:0,e:5,m:'lean'},shy:{l:'เขิน',f:7,m:'wig'},wow:{l:'ตื่นเต้น',f:6,e:4,m:'hop'},hungry:{l:'หิว',f:6,h:[3,.82,77,1],m:'nod'},sleep:{l:'ง่วง',f:5,h:[2,.86,76.5,0],e:0,m:'doze'},tired:{l:'เหนื่อย',f:8,h:[4,.78,76.25,1],e:2,m:'low'},sad:{l:'เศร้า',f:3,h:[2,.86,76.5,0],e:3,m:'low'},sulk:{l:'งอน',f:4,e:1,m:'turn'}};
 const mood=m=>Object.hasOwn(MOOD,m)?MOOD[m]:MOOD[''];
-const ARMS='beagle bear2_brown bear2_honey bear2_koala bear2_panda bear2_polar bengal black calico corgi dachshund fold golden hamster2_cream hamster2_gold hamster2_grey husky korat orange persian kid0 kid1 kid2 kid3 pom poodle pug penguin2_grey penguin2_navy penguin2_rock penguin2_sky rabbit2_brown rabbit2_dutch rabbit2_grey rabbit2_lop rabbit2_white shiba siam tux tabby'.split(' ');
+/* order of the painted arms on the arms3 sheet; - is a place no longer used */
+const ARMS='beagle - - - - - bengal black calico corgi dachshund fold golden - - - husky korat orange persian - - - - pom poodle pug - - - - - - - - - shiba siam tux tabby'.split(' ');
+/* the redrawn animals and the dolls were painted a second time hugging: -h is that body, -p its two paws, which lie over the thing; [size, height] of each thing in those arms */
+const HUG=[[.9,76.5],[.86,76.25],[.88,76.5],[.86,76.5],[.95,77]];
+/* how a round face badge is cropped: first row and width on the 690 x 800 canvas */
+const CROP={rabbit:[112,466],dutch:[135,446],lop:[212,444],bear:[146,432],koala:[222,474],hamster:[200,424],penguin:[176,420],person:[142,404],bun:[96,452],curly:[128,428]};
 function layers(o,w,f){ // top layer first; w = whose character; f = face frame, -1 for the everyday face
   o=o||{};const sc=wrap(o,w),on=o.wear!=='off',k=pick(KINDS,o.animal),acc=pick(ACC,o.acc),top=id=>acc==='none'?[]:[`ac-${acc}~${tint(o)}~${id}`];
-  if(k!=='person'){const b=pick(BREED[k],o.breed),own=k==='cat'||k==='dog',n=own?b:k+'2_'+b;return {id:n,l:[...top(n),...(f>=0?[n+'-e']:[]),...(on?[`${own?n:'plush'}-s~${sc}`]:[]),n+'-b']}}
+  if(k!=='person'){const b=pick(BREED[k],o.breed),own=k==='cat'||k==='dog',n=own?b:k+'3_'+b;return {id:n,l:[...top(n),...(f>=0?[n+'-e']:[]),...(on?[`${n}-s~${sc}`]:[]),n+'-b']}}
   const h=pick(STYLE,o.hair),c=HAIR[o.hc]?+o.hc:0,s=SKIN[o.skin]?+o.skin:0;
-  return {id:'kid'+s,l:[...top('hair_'+h),`fr-${h}-${c}`,...(f>=0?[`kid${s}-e`]:[]),'kid'+s,...(on?[`plush-s~${sc}`]:[]),'top'+s,...(h==='short'||h==='side'?[]:[`bk-${h}-${c}`])]};
+  return {id:'doll'+s,l:[...top('hair_'+h),`dh-${h}-${c}`,...(f>=0?[`doll${s}-e`]:[]),...(on?[`doll-s~${sc}`]:[]),`doll${s}-b`]};
 }
 function pal(o,w,how,blink){ // how: false, true for a happy face, or a mood
-  const M=typeof how==='string'?mood(how):{},f=how===true?0:M.f??-1,x=layers(o,w,f),i=ARMS.indexOf(x.id),am=(k,c)=>`<span class="am${c}" style="--c:${(i+k)%9};--r:${(i+k)/9|0}"></span>`;
-  return `<span class="ch${M.m?' mv-'+M.m:''}" style="${url(x.l,f)}">${blink&&f<0&&o?.acc!=='glasses'?`<span class="bl" style="${url([x.id+'-e'],0)}"></span>`:''}${M.h?am(80,' by')+`<span class="hd" style="--i:${M.h[0]};--s:${M.h[1]};--y:${M.h[2]}"></span>`+am(M.h[3]*40,''):''}${M.e===5?'<span class="ef ht"></span><span class="ef ht"></span>':M.e>=0?`<span class="ef i${M.e}" style="--i:${M.e}"></span>`:''}</span>`}
-const face=(w,m)=>{const o=S.me?.[w]||{},f=m===undefined?0:mood(m).f??-1;return `<span class="fc${o.animal==='rabbit'&&o.breed!=='lop'?' tall':o.acc==='hat'||o.animal==='person'&&o.hair==='bun'?' mid':''}"><span class="ch" style="${url(layers(o,w,f).l,f)}"></span></span>`};
+  const M=typeof how==='string'?mood(how):{},f=how===true?0:M.f??-1,x=layers(o,w,f),i=ARMS.indexOf(x.id),h=M.h&&(i<0?HUG[M.h[0]]:M.h.slice(1)),am=(k,c)=>`<span class="am${c}" style="--c:${(i+k)%9};--r:${(i+k)/9|0}"></span>`;
+  if(M.h&&i<0)x.l[x.l.length-1]=x.id+'-h';
+  return `<span class="ch${M.m?' mv-'+M.m:''}" style="${url(x.l,f)}">${blink&&f<0&&o?.acc!=='glasses'?`<span class="bl" style="${url([x.id+'-e'],0)}"></span>`:''}${M.h?(i<0?'':am(80,' by'))+`<span class="hd" style="--i:${M.h[0]};--s:${h[0]};--y:${h[1]}"></span>`+(i<0?`<span class="pw" style="background-image:url(a/${x.id}-p.webp)"></span>`:am(M.h[3]*40,'')):''}${M.e===5?'<span class="ef ht"></span><span class="ef ht"></span>':M.e>=0?`<span class="ef i${M.e}" style="--i:${M.e}"></span>`:''}</span>`}
+const face=(w,m)=>{const o=S.me?.[w]||{},f=m===undefined?0:mood(m).f??-1,k=pick(KINDS,o.animal),c=CROP[k]&&(CROP[k==='person'?o.hair:o.breed]||CROP[k]),up=!c||k==='rabbit'&&o.breed!=='lop'?0:(o.acc==='hat'?90:o.acc==='crown'?60:0)*(k==='person'&&o.hair==='bun'?.5:1);
+  return `<span class="fc${c?' n':o.acc==='hat'?' mid':''}"${c?` style="--y:${c[0]-up};--w:${c[1]+up*1.15}"`:''}><span class="ch" style="${url(layers(o,w,f).l,f)}"></span></span>`};
 const tall=o=>o.animal==='rabbit'&&o.breed!=='lop'||o.acc==='hat'||o.acc==='crown'||o.animal==='person'&&o.hair==='bun';
 const duo=happy=>pal(S.me?.a,'a',happy)+pal(S.me?.b,'b',happy);
 const ART={date:'basket',trip:'trip',anniv:'bouquet',birthday:'cake',other:'star'};
