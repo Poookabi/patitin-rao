@@ -34,7 +34,7 @@ async function flush(){
     out.shift();if(!(r?.v<=v))apply(docs,o);save()} // already pulled back, maybe with a newer change on top: leave that alone
   busy=false;fire();if(n||!lastFull)pull()}
 const put=(p,how,d)=>{out.push({p,how,d:d&&structuredClone(d)});save();fire();flush();return Promise.resolve()};
-function gone(){me=null;keep(ID,null);keep(DATA,null);try{sessionStorage.setItem('our-gone','1')}catch{}location.reload()}
+function gone(){me=null;keep(ID,null);keep(DATA,null);keep('our-read',null);try{sessionStorage.setItem('our-gone','1')}catch{}location.reload()}
 
 /* a tiny live channel: it only ever says "something changed"; the data itself is fetched with the token */
 let ws=null,beat=0,wait=1000,up=false;

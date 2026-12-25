@@ -410,7 +410,7 @@ body[data-v=calendar][data-paint] nav{display:none}body[data-v=calendar][data-pa
       <li>คัดลอกคำตอบทั้งก้อน กลับมาวางในหน้านี้ แล้วแตะ <b>ใช้คำตอบนี้</b><small>คำตอบจะดูคล้ายโค้ด เอามาตั้งแต่ { ตัวแรกถึง } ตัวสุดท้าย</small></li>
       <li>เทียบกับรูป วันไหนผิดให้แตะเพื่อแก้ แล้วแตะ <b>บันทึกลงปฏิทิน</b><small>กรอบแดงคือวันที่ AI ไม่แน่ใจ ถ้าผิดทั้งเดือน ใช้ปุ่มเลื่อนเดือนได้</small></li>
     </ol>
-    <p class="muted small">อย่าปิดหน้านี้ตอนสลับไปแอป AI ถ้าเดือนนั้นหยุดไม่กี่วัน แตะ "ลงหลายวัน" ในหน้า <a href="#calendar">ปฏิทิน</a> จะเร็วกว่า</p>
+    <p class="muted small">สลับไปแอป AI แล้วกลับมาภายในครึ่งชั่วโมง ช่องวางคำตอบจะยังรออยู่ ถ้าเดือนนั้นหยุดไม่กี่วัน แตะ "ลงหลายวัน" ในหน้า <a href="#calendar">ปฏิทิน</a> จะเร็วกว่า</p>
   </details>
   <div class="two">
     <label class="drop sheet" id="drop"><input type="file" id="file" accept="image/*" aria-label="เลือกรูปตารางงาน"><span id="dropIn"></span></label>
@@ -1034,22 +1034,26 @@ Object.assign(OPEN,{
    twice(e.querySelector('[data-leave]'),'แตะอีกครั้งเพื่อออก',()=>ROOM.leave());
    twice(e.querySelector('[data-erase]'),'แตะอีกครั้ง ลบถาวรทันที',()=>ROOM.erase())})
   .catch(e=>{const x=$('r_dv');if(x)x.innerHTML=`<p class="bad">${why(e)}</p>`})}});
+// phones often reload a page while its owner is over in the AI app: remember that an answer is awaited, for half an hour
+const asked=v=>{try{if(v!==undefined)return v?localStorage.setItem('our-read',JSON.stringify(v)):localStorage.removeItem('our-read');const x=JSON.parse(localStorage.getItem('our-read'));return x&&Date.now()-x.at<18e5?x:null}catch{return null}};
 ROOM.byHand=(q,{signal})=>new Promise((yes,no)=>{
+ asked({w:S.rw,n:$('rName').value,h:$('rHint').value,at:Date.now()});
  q=q.replace(/Reply with only JSON:/,'If the picture shows several people and the person to read is not given, ask me in Thai which one before anything else. Then reply with only this JSON, in one code block:')+'\nThe photo of the roster is attached to this message.';
  say(`<ol class="steps"><li><b>คัดลอกคำสั่ง</b><button type="button" class="btn" id="b_copy">คัดลอกคำสั่ง</button></li><li><b>วางใน AI ที่ใช้อยู่ พร้อมแนบรูปตาราง</b><span class="row"><a class="btn soft" href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a><a class="btn soft" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a class="btn soft" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></span></li><li><label class="f">คัดลอกคำตอบกลับมาวางตรงนี้<textarea id="b_ans" rows="4" autocomplete="off" spellcheck="false"></textarea></label><p id="b_why" class="bad" role="alert"></p><button type="button" class="btn" id="b_go">ใช้คำตอบนี้</button></li></ol>`);
  $('b_copy').onclick=()=>copy(q);
  $('b_go').onclick=()=>{const t=$('b_ans').value,a=t.indexOf('{'),z=t.lastIndexOf('}');let r=null;
   const j=t.slice(a,z+1).replace(/\u00a0/g,' ');for(const x of [j,j.replace(/[\u201c\u201d]/g,'"')])try{r??=JSON.parse(x)}catch{}
   if(!r||!Array.isArray(r.days)&&r.status!=='choose'){$('b_why').textContent=t.trim()?'อ่านคำตอบนี้ไม่ได้ คัดลอกมาทั้งก้อน ตั้งแต่ { ตัวแรกถึง } ตัวสุดท้าย':'ยังไม่ได้วางคำตอบ';return}
-  yes(r)};
- signal.addEventListener('abort',()=>{say('');no({code:'cancelled'})})});
+  asked(null);yes(r)};
+ signal.addEventListener('abort',()=>{asked(null);say('');no({code:'cancelled'})})});
 { // pick up where a reload left off
  const n=upNext();let gone=null;try{gone=sessionStorage.getItem('our-gone');sessionStorage.removeItem('our-gone')}catch{}
  const go=setInterval(()=>{if(S.mode==='load'||S.mode==='wait')return;clearInterval(go);
   if(gone)toast('เครื่องนี้ออกจากห้องแล้ว');
   if(!ROOM.on())return gone||seen('a')?ROOM.code&&open_('start'):firstTime();
   if(ROOM.code){ROOM.code='';toast('เครื่องนี้อยู่ในห้องแล้ว')}
-  if(S.mode==='demo'&&n)open_('setup');else if(n==='who')open_('who')},120)}
+  if(S.mode==='demo'&&n)open_('setup');else if(n==='who')open_('who');
+  else{const x=S.mode==='db'&&asked();if(x){S.rw=x.w==='b'?'b':'a';$('rName').value=x.n;$('rHint').value=x.h;segs();location.hash='photo';route();read();setTimeout(()=>$('b_ans')?.scrollIntoView({block:'center'}),300)}else asked(null)}},120)}
 
 
 /* ---- wiring ---- */
