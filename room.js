@@ -1,14 +1,14 @@
 /* Shared rooms without Claude. Gives the page the same window.claude.use('db' / 'sample') it has inside Claude,
    but backed by our own database: one room per couple, reached only with this device's secret token. */
 {
-const U='https://hfqubkngzwwutuueyutn.supabase.co',K='sb_publishable_nHGWKpGdKtusVMam9GyjHg_BLMdfZ-S',ID='our-room',DATA='our-room-data';
+const U='https://room.patitin-rao.workers.dev',ID='our-room',DATA='our-room-data';
 const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},keep=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
 const plain=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
 const merge=(a,b)=>{if(!plain(a)||!plain(b))return b;const o={...a};for(const k of Object.keys(b))o[k]=Object.hasOwn(o,k)?merge(o[k],b[k]):b[k];return o};
 async function rpc(f,a){let r;
-  try{r=await fetch(U+'/rest/v1/rpc/'+f,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify(a),signal:AbortSignal.timeout(15000)})}catch{throw Object.assign(new Error('offline'),{code:'offline'})}
-  const b=r.status===204?null:await r.json().catch(()=>null);
-  if(!r.ok)throw Object.assign(new Error(b?.message||'server'),{code:r.status>=500||r.status===429?'offline':b?.message||'server'});
+  try{r=await fetch(U+'/rpc/'+f,{method:'POST',body:JSON.stringify(a)/* sent as plain text, so no extra permission request first */,signal:AbortSignal.timeout(15000)})}catch{throw Object.assign(new Error('offline'),{code:'offline'})}
+  const b=await r.json().catch(()=>undefined);
+  if(!r.ok||b===undefined)throw Object.assign(new Error('server'),{code:r.status===400&&b?.message||'offline'}); // only a clear "no" from our own service counts; anything else is tried again
   return b}
 let me=load(ID),was=me&&load(DATA)||{},docs=was.docs||{},out=was.out||[],now={},v=0,live=false,busy=false,lastFull=0;const subs=[];
 const apply=(m,o)=>{if(o.how==='delete')delete m[o.p];else m[o.p]=o.how==='merge'?merge(m[o.p],o.d):o.d};
@@ -19,7 +19,7 @@ let pulling=null,again=false;
 async function pull(full){
   if(!me)return;if(pulling){again=true;return pulling}
   if(!live||Date.now()-lastFull>432e5)full=true;
-  pulling=(async()=>{try{const r=await rpc('cal_pull',{token:me.token,since:full?0:v});
+  pulling=(async()=>{try{const r=await rpc('pull',{token:me.token,since:full?0:v});
     if(full){docs={};lastFull=Date.now()}for(const x of r.docs)x.d===null?delete docs[x.p]:docs[x.p]=x.d;
     v=r.v;live=true;save();fire();if(r.topic!==me.topic){me.topic=r.topic;keep(ID,me);sock(true)}
   }catch(e){if(e.code==='signed_out')gone()}})();
@@ -27,7 +27,7 @@ async function pull(full){
 async function flush(){
   if(busy||!me)return;busy=true;let n=0;
   while(out.length){const o=out[0];
-    let r;try{r=await rpc('cal_push',{token:me.token,path:o.p,data:o.d??null,how:o.how});n++}
+    let r;try{r=await rpc('push',{token:me.token,path:o.p,data:o.d??null,how:o.how});n++}
     catch(e){if(e.code==='offline'){setTimeout(flush,6000);break}
       if(e.code==='signed_out'){gone();break}
       out.shift();save();lastFull=0;window.ROOM.say?.(e.code==='too_big'||e.code==='full'?'ที่เก็บข้อมูลเต็มแล้ว':'บันทึกไม่สำเร็จ ลองอีกครั้ง');continue}
@@ -37,12 +37,12 @@ const put=(p,how,d)=>{out.push({p,how,d:d&&structuredClone(d)});save();fire();fl
 function gone(){me=null;keep(ID,null);keep(DATA,null);try{sessionStorage.setItem('our-gone','1')}catch{}location.reload()}
 
 /* a tiny live channel: it only ever says "something changed"; the data itself is fetched with the token */
-let ws=null,beat=0,ref=0,wait=1000,up=false;
+let ws=null,beat=0,wait=1000,up=false;
 function sock(fresh){
   if(!me||document.hidden)return;if(ws){if(!fresh&&ws.readyState<2)return;ws.onclose=null;ws.close()}
-  clearInterval(beat);up=false;const topic='realtime:cal-'+me.topic,s=ws=new WebSocket(U.replace('http','ws')+'/realtime/v1/websocket?apikey='+K+'&vsn=1.0.0'),send=(t,e,p)=>s.readyState===1&&s.send(JSON.stringify({topic:t,event:e,payload:p,ref:String(++ref)}));
-  s.onopen=()=>{send(topic,'phx_join',{config:{broadcast:{self:false,ack:false},presence:{key:''},private:false}});beat=setInterval(()=>send('phoenix','heartbeat',{}),25000)};
-  s.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}if(m.topic!==topic)return;if(m.event==='broadcast')pull();else if(m.event==='phx_reply'&&m.payload?.status==='ok'&&!up){up=true;wait=1000;pull()}};
+  clearInterval(beat);up=false;const s=ws=new WebSocket(U.replace('http','ws')+'/live/'+me.topic);let heard=Date.now();
+  s.onopen=()=>{up=true;wait=1000;pull();beat=setInterval(()=>{if(Date.now()-heard>7e4)return s.close();if(s.readyState===1)s.send('ping')},25000)};
+  s.onmessage=e=>{heard=Date.now();if(e.data!=='pong')pull()};
   s.onclose=()=>{clearInterval(beat);up=false;if(ws===s){ws=null;setTimeout(sock,wait);wait=Math.min(wait*2,60000)}}}
 const wake=()=>{if(document.hidden||!me)return;pull();flush();sock()};
 document.addEventListener('visibilitychange',wake);addEventListener('online',wake);addEventListener('pageshow',e=>e.persisted&&wake());
@@ -63,9 +63,9 @@ const ua=navigator.userAgent,home=matchMedia('(display-mode:standalone)').matche
 const label=(/iPhone/.test(ua)?'iPhone':/iPad|Macintosh/.test(ua)&&navigator.maxTouchPoints>1?'iPad':/Android/.test(ua)?'Android':/Mac/.test(ua)?'Mac':/Windows/.test(ua)?'Windows':'เครื่อง')+(home?' (หน้าจอโฮม)':'');
 const enter=async(f,a)=>{const r=await rpc(f,{...a,label});if(r.error)throw{code:r.error};if(!keep(ID,{token:r.token,topic:r.topic}))throw{code:'no_storage'};keep(DATA,null);return r};
 window.ROOM={on:()=>!!me,home,phone:/iPhone|iPad/.test(label),waiting:()=>out.length,
-  create:start=>enter('cal_create',{start}),join:code=>enter('cal_join',{code}),
-  ask:(f,a)=>rpc('cal_'+f,{token:me.token,...a}),
-  leave:async()=>{await rpc('cal_unlink',{token:me.token});gone()},erase:async()=>{await rpc('cal_erase',{token:me.token});gone()}};
+  create:start=>enter('create',{start}),join:code=>enter('join',{code}),
+  ask:(f,a)=>rpc(f,{token:me.token,...a}),
+  leave:async()=>{await rpc('unlink',{token:me.token});gone()},erase:async()=>{await rpc('erase',{token:me.token});gone()}};
 window.claude={use:async n=>n==='sample'?sample:me&&n==='db'?(wake(),{doc,collection,joins:true}):null};
 const h=location.hash.match(/^#join=([\w-]+)/);if(h){ROOM.code=h[1];history.replaceState(null,'','#home')}
 }
