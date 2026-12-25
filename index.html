@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://room.patitin-rao.workers.dev wss://room.patitin-rao.workers.dev; base-uri 'none'; form-action 'self'">
 <meta name="theme-color" content="#dff0fb" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#141d33" media="(prefers-color-scheme:dark)">
 <meta name="apple-mobile-web-app-title" content="ปฏิทินของเรา"><meta name="mobile-web-app-capable" content="yes">
-<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="app-180.png"><link rel="icon" sizes="48x48" href="app-48.png"><link rel="icon" sizes="192x192" href="app-192.png">
 <script src="room.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -966,7 +966,7 @@ const GI={menu:G('<path d="M4 7h16M4 12h16M4 17h10"/>'),more:G('<path d="M5 12h.
  add:G('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.500v7M8.500 12h7"/>')};
 const myLink=x=>location.origin+location.pathname.replace(/index\.html$/,'')+(x?'?openExternalBrowser=1':'')+(ROOM.code?'#join='+ROOM.code.replace(/[^\w]/g,''):'');
 const gduo=(a,b)=>`<div class="gs duo2">${pal(S.me?.a,'a',a)}${pal(S.me?.b,'b',b)}</div>`;
-const gicon='<div class="gs"><span class="app"><img src="icon-192.png" alt="" width="84" height="84">ปฏิทินของเรา</span></div>';
+const gicon='<div class="gs"><span class="app"><img src="app-192.png" alt="" width="84" height="84">ปฏิทินของเรา</span></div>';
 const gl=l=>`<ul class="gl">${l.map(([i,b,t])=>`<li><img class="s" src="a/${i}.webp" alt="" width="44" height="44"><span><b>${b}</b>${t}</span></li>`).join('')}</ul>`;
 const outside=()=>`<div class="who"><strong>เปิดในเบราว์เซอร์ก่อน</strong><p class="small">หน้านี้เปิดอยู่ในแอปแชต ซึ่งเพิ่มลงหน้าจอโฮมไม่ได้</p><div class="row"><a class="btn" href="${esc(myLink(1))}">เปิดในเบราว์เซอร์</a><button type="button" class="btn soft" data-gl>คัดลอกลิงก์</button></div><p class="small muted">ถ้ากดแล้วไม่ออกไป ให้คัดลอกลิงก์ไปวางใน ${DROID?'Chrome':'Safari'}</p></div>`;
 const iosSteps=()=>`<ol class="gn">${/CriOS/.test(UA)?`<li>แตะปุ่มแชร์ ${GI.share} ที่แถบที่อยู่ของ Chrome</li>`:`<li>แตะปุ่มเมนู ${GI.menu} หรือ ${GI.more} ในแถบของ Safari แล้วแตะ <b>แชร์</b> ${GI.share}<small>ถ้าเห็นปุ่มแชร์อยู่แล้ว แตะได้เลย</small></li>`}
