@@ -114,6 +114,7 @@ nav a[aria-current]{color:var(--ink);background:var(--tint)}nav .ic{transition:t
 .sky .art{display:none}
 .tick .dd{font:600 24px/1 var(--head);display:flex;justify-content:center;align-items:baseline;gap:12px;color:var(--ust);margin-top:8px}
 .tick .dd b{font:700 clamp(92px,15cqh,124px)/1.05 var(--head);letter-spacing:-.03em}
+.tick .dd i{font-style:normal;font-size:.62em;letter-spacing:0}.tick .hms[hidden]{display:none}
 .tick .hms{display:flex;justify-content:center;gap:4px 14px;color:var(--muted)}
 .tick .hms b{font:600 20px/1.3 var(--head);color:var(--ink);font-variant-numeric:tabular-nums;margin-right:4px}
 .say{margin-top:14px;line-height:1.4}.say strong{font:600 20px/1.4 var(--head);color:var(--ust);margin-inline:4px}.say a{color:var(--ust);font-weight:600}
@@ -679,8 +680,9 @@ function home(){
   $('bars').innerHTML=[[nm('a'),all.filter(d=>free('a',d)).length,'a'],[nm('b'),all.filter(d=>free('b',d)).length,'b'],['ตรงกัน',all.filter(both).length,'us']].map(([l,v,c])=>`<div style="--c:var(--${c});--w:${v/m*100}%"><span class="fcs">${c==='us'?face('a')+face('b'):face(c)}</span><p><span>${esc(l)}</span><span><b>${v}</b> วัน</span></p><div class="t">${v?'<i></i>':'<i style="opacity:0"></i>'}</div></div>`).join('');
 }
 function tick(){const e=$('tick');if(!e)return;const [d,h]=e.dataset.to.split('T'),x=D(d);x.setHours(...h.split(':').map(Number));
-  let s=Math.max(0,Math.floor((x-Date.now())/1000));const v=[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60];
-  e.querySelectorAll('b').forEach((c,i)=>{const q=i?p2(v[i]):String(v[i]);if(c.textContent!==q)c.textContent=q})}
+  let s=Math.max(0,Math.floor((x-Date.now())/1000));const v=[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60],w=v[0]?'':diff(today(),d)>0?'พรุ่งนี้':'วันนี้',[dd,hms]=e.children;
+  if(e.w!==w){e.w=w;dd.innerHTML=w?`<b><i>${w}</i></b>`:'อีก<b></b>วัน'}hms.hidden=!s; // under a day left, or already here: a word, not "0 days"
+  [...(w?[]:dd.children),...hms.querySelectorAll('b')].forEach((c,i)=>{const k=w?i+1:i,q=k?p2(v[k]):String(v[k]);if(c.textContent!==q)c.textContent=q})}
 
 /* ---- calendar ---- */
 function cell(d,get,extra='',only=''){ // two labelled rows, one per person; "only" shows a single person
@@ -723,7 +725,7 @@ const EMO=['❤️','🥰','😘','🤗','😂','🥺','😭','😴','😤','�
 const mine=v=>{try{if(v)localStorage.setItem('our-me',v);return localStorage.getItem('our-me')||''}catch{return ''}}; // who usually writes on this device
 const OPEN={
  talk(arg){ // [who, mood, text]
-  let [w,m,x]=arg;w=w||mine()||'a';m=m??(nowOf(w)?.m||'');
+  let [w,m,x]=arg;if(m===undefined&&S.mode==='db')w=mine()||w;w=w||mine()||'a';m=m??(nowOf(w)?.m||'');
   show(`<div class="stage lo" id="stage"></div><div class="row between"><h2>ตอนนี้เป็นยังไง</h2><span class="seg" role="radiogroup" aria-label="ใครพูด">${seg('k_w',people(),w)}</span></div>
   <span class="seg moods" role="radiogroup" aria-label="อารมณ์" id="moods"></span>
   <div class="f"><input id="k_x" maxlength="120" autocomplete="off" enterkeyhint="send" aria-label="ข้อความ" value="${esc(x||'')}" placeholder="พิมพ์ข้อความ หรือส่งแค่อารมณ์ก็ได้"></div>
@@ -777,7 +779,7 @@ const OPEN={
   dlg.firstChild.onchange=e=>{if(e.target.name==='h_i')$('kbig').innerHTML=kimg(e.target.value)};
  },
  plan(a){
-  const [id,date]=a;if(id==='_since')return OPEN.setup();
+  const [id,date]=a;if(!ROOM.on()&&!S.plans[id])return open_('start');if(id==='_since')return OPEN.setup();
   const p=S.plans[id]||{title:'',type:'date',date:date||'',end:'',time:'',yearly:false,note:''};
   const sug=id?[]:runsOf(today(),90).slice(0,5);
   show(`<h2>${id?'แก้แผน':'เพิ่มแผน'}</h2><label class="f">จะทำอะไรกัน<input id="f_title" required maxlength="80" value="${esc(p.title)}" placeholder="เช่น ดูหนัง ไปเชียงใหม่"></label>
@@ -864,7 +866,7 @@ async function blobs(im){ // whole picture first, then close-ups so small roster
 }
 let ctl=null;
 async function read(){
-  if(ctl)return;
+  if(ctl)return;if(!ROOM.on())return open_('start');
   if(!sample||!imgs)return;
   const c=ctl=new AbortController(),name=$('rName').value.trim(),hint=$('rHint').value.trim();
   $('stop').hidden=false;photoUI();say('<span class="spin"></span>กำลังอ่านตาราง อาจใช้เวลาราวหนึ่งนาที');
@@ -965,7 +967,7 @@ ROOM.byHand=(q,{signal})=>new Promise((yes,no)=>{
  say(`<ol class="steps"><li><b>คัดลอกคำสั่ง</b><button type="button" class="btn" id="b_copy">คัดลอกคำสั่ง</button></li><li><b>วางใน AI ที่ใช้อยู่ พร้อมแนบรูปตาราง</b><span class="row"><a class="btn soft" href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a><a class="btn soft" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a class="btn soft" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></span></li><li><label class="f">คัดลอกคำตอบกลับมาวางตรงนี้<textarea id="b_ans" rows="4" autocomplete="off" spellcheck="false"></textarea></label><p id="b_why" class="bad" role="alert"></p><button type="button" class="btn" id="b_go">ใช้คำตอบนี้</button></li></ol>`);
  $('b_copy').onclick=()=>copy(q);
  $('b_go').onclick=()=>{const t=$('b_ans').value,a=t.indexOf('{'),z=t.lastIndexOf('}');let r=null;
-  try{r=JSON.parse(t.slice(a,z+1).replace(/[\u201c\u201d]/g,'"'))}catch{}
+  const j=t.slice(a,z+1).replace(/\u00a0/g,' ');for(const x of [j,j.replace(/[\u201c\u201d]/g,'"')])try{r??=JSON.parse(x)}catch{}
   if(!r||!Array.isArray(r.days)&&r.status!=='choose'){$('b_why').textContent=t.trim()?'อ่านคำตอบนี้ไม่ได้ คัดลอกมาทั้งก้อน ตั้งแต่ { ตัวแรกถึง } ตัวสุดท้าย':'ยังไม่ได้วางคำตอบ';return}
   yes(r)};
  signal.addEventListener('abort',()=>{say('');no({code:'cancelled'})})});
@@ -1034,7 +1036,7 @@ async function start(h){
 }
 window.claude?.hot?.snapshot?.(()=>({ym:S.ym,rv:S.rv,f:[$('rName').value,$('rHint').value],dlg:cur&&{...cur,v:[...dlg.querySelectorAll('input,textarea')].map((e,i)=>[i,/radio|checkbox/.test(e.type)?e.checked:e.value])}}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
-let day=today();setInterval(()=>{tick();if(day!==today()){day=today();draw()}},1000);setInterval(()=>S.me&&talkUI(),6e4);
+let day=today();setInterval(()=>{tick();if(day!==today()){if(S.ym===day.slice(0,7))S.ym=today().slice(0,7);day=today();draw()}},1000);setInterval(()=>{sky();S.me&&talkUI()},6e4);document.addEventListener('visibilitychange',()=>document.hidden||sky());
 }
 </script>
 </body>

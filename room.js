@@ -27,11 +27,11 @@ async function pull(full){
 async function flush(){
   if(busy||!me)return;busy=true;let n=0;
   while(out.length){const o=out[0];
-    try{await rpc('cal_push',{token:me.token,path:o.p,data:o.d??null,how:o.how});n++}
+    let r;try{r=await rpc('cal_push',{token:me.token,path:o.p,data:o.d??null,how:o.how});n++}
     catch(e){if(e.code==='offline'){setTimeout(flush,6000);break}
       if(e.code==='signed_out'){gone();break}
       out.shift();save();lastFull=0;window.ROOM.say?.(e.code==='too_big'||e.code==='full'?'ที่เก็บข้อมูลเต็มแล้ว':'บันทึกไม่สำเร็จ ลองอีกครั้ง');continue}
-    out.shift();apply(docs,o);save()}
+    out.shift();if(!(r?.v<=v))apply(docs,o);save()} // already pulled back, maybe with a newer change on top: leave that alone
   busy=false;fire();if(n||!lastFull)pull()}
 const put=(p,how,d)=>{out.push({p,how,d:d&&structuredClone(d)});save();fire();flush();return Promise.resolve()};
 function gone(){me=null;keep(ID,null);keep(DATA,null);try{sessionStorage.setItem('our-gone','1')}catch{}location.reload()}
@@ -48,12 +48,13 @@ const wake=()=>{if(document.hidden||!me)return;pull();flush();sock()};
 document.addEventListener('visibilitychange',wake);addEventListener('online',wake);addEventListener('pageshow',e=>e.persisted&&wake());
 let ticks=0;setInterval(()=>{if(!document.hidden&&(++ticks%4===0||!up))pull()},15000);
 
-const snap=(id,x)=>({id,exists:x!==undefined,data:()=>x===undefined?undefined:Object.freeze(structuredClone(x)),metadata:{fromCache:!live}});
+const part=()=>!live&&!docs['couple/main'];
+const snap=(id,x)=>({id,exists:x!==undefined,data:()=>x===undefined?undefined:Object.freeze(structuredClone(x)),metadata:{fromCache:part()}});
 const on=g=>{subs.push(g);setTimeout(g,0);return ()=>subs.splice(subs.indexOf(g),1)};
 const doc=p=>({set:d=>put(p,'set',d),update:d=>put(p,'merge',d),delete:()=>put(p,'delete'),onSnapshot:f=>on(()=>f(snap(p.split('/')[1],now[p])))});
 const collection=(c,ob,lim)=>({orderBy:(k,d)=>collection(c,[k,d],lim),limit:n=>collection(c,ob,n),onSnapshot:f=>on(()=>{
   let l=Object.keys(now).filter(k=>k.startsWith(c+'/')).map(k=>snap(k.split('/')[1],now[k]));
-  if(ob)l.sort((a,b)=>(a.data()[ob[0]]-b.data()[ob[0]])*(ob[1]==='desc'?-1:1));if(lim)l=l.slice(0,lim);f({docs:l,size:l.length,metadata:{fromCache:!live}})})});
+  if(ob)l.sort((a,b)=>(a.data()[ob[0]]-b.data()[ob[0]])*(ob[1]==='desc'?-1:1));if(lim)l=l.slice(0,lim);f({docs:l,size:l.length,metadata:{fromCache:part()}})})});
 
 /* reading a roster photo: each person asks their own AI; the page hands them the request and takes the answer back (see room-ui.js) */
 const sample={limits:async()=>({images:{maxCount:1}}),json:(q,o)=>ROOM.byHand(q,o)};
