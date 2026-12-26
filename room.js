@@ -56,13 +56,19 @@ const collection=(c,ob,lim)=>({orderBy:(k,d)=>collection(c,[k,d],lim),limit:n=>c
   let l=Object.keys(now).filter(k=>k.startsWith(c+'/')).map(k=>snap(k.split('/')[1],now[k]));
   if(ob)l.sort((a,b)=>(a.data()[ob[0]]-b.data()[ob[0]])*(ob[1]==='desc'?-1:1));if(lim)l=l.slice(0,lim);f({docs:l,size:l.length,metadata:{fromCache:part()}})})});
 
-/* reading a roster photo: each person asks their own AI; the page hands them the request and takes the answer back (see room-ui.js) */
-const sample={limits:async()=>({images:{maxCount:1}}),json:(q,o)=>ROOM.byHand(q,o)};
+/* reading a roster photo: the room service's free AI does it, or each person asks their own AI and brings the answer back (see room-ui.js) */
+const sample={limits:async()=>({images:{maxCount:5}}),json:(q,o)=>ROOM.own?ROOM.byHand(q,o):ROOM.auto(q,o)};
+async function photo(q,images,signal){let b;
+  const no=c=>{throw Object.assign(new Error(c),{code:c})};
+  try{const r=await fetch(U+'/rpc/read',{method:'POST',body:JSON.stringify({token:me.token,q,images}),signal:AbortSignal.any?AbortSignal.any([signal,AbortSignal.timeout(180000)]):signal});b=JSON.parse(await r.text())}
+  catch{no(signal.aborted?'cancelled':'offline')}
+  if(b.error==='signed_out'){gone();no('cancelled')}
+  return b.text??no(b.error||'ai_failed')}
 
 const ua=navigator.userAgent,home=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
 const label=(/iPhone/.test(ua)?'iPhone':/iPad|Macintosh/.test(ua)&&navigator.maxTouchPoints>1?'iPad':/Android/.test(ua)?'Android':/Mac/.test(ua)?'Mac':/Windows/.test(ua)?'Windows':'เครื่อง')+(home?' (หน้าจอโฮม)':'');
 const enter=async(f,a)=>{const r=await rpc(f,{...a,label});if(r.error)throw{code:r.error};if(!keep(ID,{token:r.token,topic:r.topic}))throw{code:'no_storage'};keep(DATA,null);return r};
-window.ROOM={on:()=>!!me,home,phone:/iPhone|iPad/.test(label),waiting:()=>out.length,
+window.ROOM={own:false,photo,on:()=>!!me,home,phone:/iPhone|iPad/.test(label),waiting:()=>out.length,
   create:start=>enter('create',{start}),join:code=>enter('join',{code}),
   ask:(f,a)=>rpc(f,{token:me.token,...a}),
   leave:async()=>{await rpc('unlink',{token:me.token});gone()},erase:async()=>{await rpc('erase',{token:me.token});gone()}};
