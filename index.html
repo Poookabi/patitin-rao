@@ -1137,7 +1137,7 @@ Object.assign(OPEN,{
    let t;dlg.firstChild.onchange=()=>{grab();if(!v.who)return;bell(v);clearTimeout(t);t=setTimeout(()=>sendBell(v,key).then(()=>y('บันทึกแล้ว',0)).catch(e=>y(bellWhy(e))),400)};
    $('n_try').onclick=e=>{const b=e.currentTarget;b.disabled=true;y('กำลังส่ง',0);test().then(t=>y(t,0)).catch(()=>y('ส่งไม่สำเร็จ ลองปิดแล้วเปิดใหม่')).finally(()=>b.disabled=false)};
    $('n_off').onclick=e=>{e.currentTarget.disabled=true;ROOM.ask('notify',{sub:null}).then(dropBell).then(()=>{toast('เลิกแจ้งเตือนบนเครื่องนี้แล้ว');open_('bell')}).catch(e=>{y(why(e));$('n_off').disabled=false})}}
-  else $('n_on').onclick=async e=>{const b=e.currentTarget;grab();if(!v.who)return y('เลือกก่อนว่าเครื่องนี้ของใคร');b.disabled=true;y('',0);
+  else $('n_on').onclick=async e=>{const b=e.currentTarget;grab();if(!v.who)return y('เลือกก่อนว่าเครื่องนี้ของใคร');b.disabled=true;y('กำลังเปิด อาจใช้เวลาสักครู่',0);
    try{if(await Notification.requestPermission()!=='granted')throw{name:'NotAllowedError'}
     await sendBell(v,key);mine(v.who);seen('n',1);const m=await test().catch(()=>'เปิดแล้ว แต่ส่งข้อความทดสอบไม่สำเร็จ');if(cur?.k==='bell')open_('bell',m==='เปิดแล้ว แต่ส่งข้อความทดสอบไม่สำเร็จ'?m:'เปิดแล้ว กำลังส่งข้อความแรกมาที่เครื่องนี้')}
    catch(e){if(Notification.permission==='denied')return open_('bell');b.disabled=false;y(bellWhy(e))}}}});
