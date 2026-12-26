@@ -209,9 +209,12 @@ body:has(#note:not([hidden])) .hero{min-height:clamp(560px,calc(100dvh - 66px),7
 .d.solo i.off,.d.solo i.leave{background:none;height:58px;margin-bottom:-7px}.d.solo .fc{width:66px;margin-bottom:0}.d.solo s{display:none}
 .d em{font:600 14px/24px Anuphan,sans-serif;background:var(--ink);color:var(--bg);border-radius:8px;padding:0 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none;position:relative}
 .d.us em{margin-top:-14px;background:#fffdf8e8;color:var(--on)}
+.thd,.d.hol:not(.today) .num{background:var(--ust);color:light-dark(#fff,#3d1622)}
+b.thd,strong.thd{border-radius:99px;padding:0 8px;min-width:28px;text-align:center;justify-self:start;display:inline-block;white-space:nowrap}.d.hol.today .num{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ust)}.key b.thd{font:600 15px/24px var(--head)}
+.list.hols button{grid-template-columns:auto minmax(0,1fr) auto;align-items:center}.list.hols b.thd{min-width:84px;font-size:15px;line-height:28px}.hols strong{display:block}
 .d.un{box-shadow:inset 0 0 0 3px var(--ust)}
 @media(max-width:900px){.d:not(.solo) i s{display:none}}
-@media(max-width:640px){.grid{gap:3px}.d{min-height:92px;padding:3px;border-radius:12px;gap:3px}.d .num{font-size:15px;min-width:20px;height:24px;line-height:24px;padding-inline:0}.d.today .num{min-width:24px}.d .top{height:24px}.d .s{width:23px;height:23px;margin-right:-2px}.d i{height:27px;font-size:13px;border-radius:8px}.d i .fc{width:31px}.d.us i{height:58px;margin-bottom:-4px;gap:0;align-items:stretch}.d.us .fc{width:34px;height:30px}.d.us .fc:first-child{align-self:start}.d.us .fc+.fc{margin-left:-22px;align-self:end}.d.solo i.off,.d.solo i.leave{height:46px;margin-bottom:-4px}.d.solo .fc{width:46px}.d em,.d.us em{font-size:0;height:6px;border-radius:9px;margin:0 3px 2px;background:var(--ust)}.grid .icon{width:40px}}
+@media(max-width:640px){.grid{gap:3px}.d{min-height:92px;padding:3px;border-radius:12px;gap:3px}.d .num{font-size:15px;min-width:20px;height:24px;line-height:24px;padding-inline:0}.d.today .num,.d.hol .num{min-width:24px}.d .top{height:24px}.d .s{width:23px;height:23px;margin-right:-2px}.d i{height:27px;font-size:13px;border-radius:8px}.d i .fc{width:31px}.d.us i{height:58px;margin-bottom:-4px;gap:0;align-items:stretch}.d.us .fc{width:34px;height:30px}.d.us .fc:first-child{align-self:start}.d.us .fc+.fc{margin-left:-22px;align-self:end}.d.solo i.off,.d.solo i.leave{height:46px;margin-bottom:-4px}.d.solo .fc{width:46px}.d em,.d.us em{font-size:0;height:6px;border-radius:9px;margin:0 3px 2px;background:var(--ust)}.grid .icon{width:40px}}
 .key{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:15px;align-items:center}
 .key span{display:flex;gap:7px;align-items:center}.key .fc+.fc{margin-left:-18px}
 .paint{background:var(--tint);border-radius:18px;padding:10px 12px;margin-bottom:12px}
@@ -378,6 +381,7 @@ body[data-v=calendar][data-paint] nav{display:none}body[data-v=calendar][data-pa
     <div><div class="row between"><h2>วันหยุดที่ตรงกัน</h2><span class="muted">60 วันข้างหน้า</span></div><div id="runs"></div></div>
     <div><div class="row between"><h2>รออะไรกันอยู่</h2><button class="btn" data-plan="">เพิ่มแผน</button></div><div id="upnext"></div></div>
   </div>
+  <div class="wrap sec p"><h2>วันหยุดไทยที่จะถึง</h2><ul class="list hols" id="hols"></ul></div>
   <div class="wrap band" style="padding-bottom:36px"><div class="sheet"><h2 id="mTitle"></h2><div class="bars" id="bars"></div></div></div>
 </section>
 
@@ -451,8 +455,12 @@ const MO='ม.ค. ก.พ. มี.ค. เม.ย. พ.ค. มิ.ย. ก.ค
 const WD='อาทิตย์ จันทร์ อังคาร พุธ พฤหัสบดี ศุกร์ เสาร์'.split(' '), W='อา จ อ พ พฤ ศ ส'.split(' ');
 const KIND={work:'ทำงาน',off:'หยุด',leave:'ลา','':'ยังไม่รู้'};
 const TYPE={date:'เดต',trip:'ทริป',anniv:'วันครบรอบ',birthday:'วันเกิด',other:'อื่น ๆ'};
-// วันหยุดราชการที่ตรงวันเดิมทุกปี (ไม่รวมวันพระใหญ่และวันชดเชย)
+// วันหยุดไทยที่ตรงวันเดิมทุกปี
 const HOL={'01-01':'วันขึ้นปีใหม่','04-06':'วันจักรี','04-13':'สงกรานต์','04-14':'สงกรานต์','04-15':'สงกรานต์','05-01':'วันแรงงาน','05-04':'วันฉัตรมงคล','06-03':'วันเฉลิมฯ พระราชินี','07-28':'วันเฉลิมฯ ร.10','08-12':'วันแม่','10-13':'วันนวมินทรมหาราช','10-23':'วันปิยมหาราช','12-05':'วันพ่อ','12-10':'วันรัฐธรรมนูญ','12-31':'วันสิ้นปี'};
+// วันหยุดไทยที่เปลี่ยนทุกปี: วันพระใหญ่ วันชดเชย วันหยุดพิเศษ (2570 ตามประกาศ ธปท. 37/2569; 2571 มีแค่วันพระใหญ่ ยังไม่ประกาศวันชดเชย)
+const MOVE={'2026-01-02':'วันหยุดพิเศษปีใหม่','2026-03-03':'วันมาฆบูชา','2026-05-31':'วันวิสาขบูชา','2026-06-01':'ชดเชยวันวิสาขบูชา','2026-07-29':'วันอาสาฬหบูชา','2026-07-30':'วันเข้าพรรษา','2026-12-07':'ชดเชยวันพ่อ','2026-12-16':'วันหยุดพิเศษ',
+ '2027-02-21':'วันมาฆบูชา','2027-02-22':'ชดเชยวันมาฆบูชา','2027-05-03':'ชดเชยวันแรงงาน','2027-05-20':'วันวิสาขบูชา','2027-07-18':'วันอาสาฬหบูชา','2027-07-19':'วันเข้าพรรษา','2027-10-25':'ชดเชยวันปิยมหาราช','2027-12-06':'ชดเชยวันพ่อ',
+ '2028-02-10':'วันมาฆบูชา','2028-05-08':'วันวิสาขบูชา','2028-07-06':'วันอาสาฬหบูชา','2028-07-07':'วันเข้าพรรษา'};
 /* ---- dates: 'YYYY-MM-DD' strings, always local ---- */
 const p2=n=>String(n).padStart(2,'0');
 const iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
@@ -555,7 +563,7 @@ function layers(o,w,f){ // top layer first; w = whose character; f = face frame,
 function pal(o,w,how,blink){ // how: false, true for a happy face, or a mood
   const M=typeof how==='string'?mood(how):{},f=how===true?0:M.f??-1,x=layers(o,w,f),i=ARMS.indexOf(x.id),h=M.h&&(i<0?HUG[M.h[0]]:M.h.slice(1)),am=(k,c)=>`<span class="am${c}" style="--c:${(i+k)%9};--r:${(i+k)/9|0}"></span>`;
   if(M.h&&i<0)x.l[x.l.length-1]=x.id+'-h';
-  return `<span class="ch${M.m?' mv-'+M.m:''}" style="${url(x.l,f)}">${blink&&f<0&&o?.acc!=='glasses'?`<span class="bl" style="${url([x.id+'-e'],0)}"></span>`:''}${M.h?(i<0?'':am(80,' by'))+`<span class="hd" style="--i:${M.h[0]};--s:${h[0]};--y:${h[1]}"></span>`+(i<0?`<span class="pw" style="background-image:url(a/${x.id}-p.webp)"></span>`:am(M.h[3]*40,'')):''}${M.e===5?'<span class="ef ht"></span><span class="ef ht"></span>':M.e>=0?`<span class="ef i${M.e}" style="--i:${M.e}"></span>`:''}</span>`}
+  return `<span class="ch${M.m?' mv-'+M.m:''}" style="${url(x.l,f)}">${blink&&f<0&&o?.acc!=='glasses'?`<span class="bl" style="${url([x.id+'-e'],0)}"></span>`:''}${M.h?(i<0?'':am(80,' by'))+`<span class="thd" style="--i:${M.h[0]};--s:${h[0]};--y:${h[1]}"></span>`+(i<0?`<span class="pw" style="background-image:url(a/${x.id}-p.webp)"></span>`:am(M.h[3]*40,'')):''}${M.e===5?'<span class="ef ht"></span><span class="ef ht"></span>':M.e>=0?`<span class="ef i${M.e}" style="--i:${M.e}"></span>`:''}</span>`}
 const face=(w,m)=>{const o=S.me?.[w]||{},f=m===undefined?0:mood(m).f??-1,k=pick(KINDS,o.animal),c=CROP[k]&&(CROP[k==='person'?o.hair:o.breed]||CROP[k]),up=!c||k==='rabbit'&&o.breed!=='lop'?0:(o.acc==='hat'?90:o.acc==='crown'?60:0)*(k==='person'&&o.hair==='bun'?.5:1);
   return `<span class="fc${c?' n':o.acc==='hat'?' mid':''}"${c?` style="--y:${c[0]-up};--w:${c[1]+up*1.15}"`:''}><span class="ch" style="${url(layers(o,w,f).l,f)}"></span></span>`};
 const tall=o=>o.animal==='rabbit'&&o.breed!=='lop'||o.acc==='hat'||o.acc==='crown'||o.animal==='person'&&o.hair==='bun';
@@ -606,7 +614,11 @@ const nmT=w=>{const n=nm(w);return (/^[ก-๙]/.test(n)?'':' ')+n+(/[ก-๙]$/
 const st=(w,d)=>S.days[w][d]?.s||'';
 const free=(w,d)=>st(w,d)==='off'||st(w,d)==='leave';
 const both=d=>free('a',d)&&free('b',d);
-const hol=d=>HOL[d.slice(5)]||'';
+const hol=d=>MOVE[d]||HOL[d.slice(5)]||'';
+const holRuns=ds=>{const r=[];ds.forEach(d=>{const h=hol(d),l=r.at(-1);if(h)l&&l.h===h&&add(l.e,1)===d?l.e=d:r.push({s:d,e:d,h})});return r}; // days of one festival together
+function holFit(r){const ds=range(r.s,r.e);if(ds.every(both))return 'หยุดตรงกัน';
+  if(!ds.some(d=>st('a',d)||st('b',d)))return 'ยังไม่ได้ลงตาราง';
+  return ['a','b'].map(w=>{const f=ds.filter(d=>free(w,d)).length,k=ds.filter(d=>st(w,d)).length;return nm(w)+' '+(!k?'ยังไม่ได้ลง':f===ds.length?'หยุด':f?`หยุด ${f} จาก ${ds.length} วัน`:'ทำงาน')}).join(' · ')}
 
 function demo(){
   const t=today(),y=+t.slice(0,4),days={a:{},b:{}};
@@ -693,7 +705,7 @@ function home(){
     :`<h1>มีอะไรให้รอกันบ้าง</h1><p class="muted" style="margin:4px 0 12px">ใส่เดต ทริป หรือวันครบรอบ แล้วจะนับถอยหลังให้ตรงนี้</p><button class="btn" data-plan="">เพิ่มแผนแรก</button>`;
   tick();
   $('flags').innerHTML=range(t,add(t,13)).map(d=>{const A=free('a',d),B=free('b',d);
-    return `<button class="${A&&B?'ging':A?'A':B?'B':''}" data-day="${d}" aria-label="${full(d)} ${esc(nm('a'))} ${KIND[st('a',d)]} ${esc(nm('b'))} ${KIND[st('b',d)]}"><span>${d===t?'วันนี้':W[D(d).getDay()]}</span><strong>${+d.slice(8)}</strong><div>${A?face('a'):''}${B?face('b'):''}</div></button>`}).join('');
+    return `<button class="${A&&B?'ging':A?'A':B?'B':''}" data-day="${d}" aria-label="${full(d)} ${hol(d)} ${esc(nm('a'))} ${KIND[st('a',d)]} ${esc(nm('b'))} ${KIND[st('b',d)]}"><span>${d===t?'วันนี้':W[D(d).getDay()]}</span><strong${hol(d)?' class="thd"':''}>${+d.slice(8)}</strong><div>${A?face('a'):''}${B?face('b'):''}</div></button>`}).join('');
   $('say').hidden=false;
   $('say').innerHTML=!hit?`ยังไม่เจอวันหยุดที่ตรงกัน<br><a href="#photo">ใส่ตารางจากรูป</a>`:n===0?`<strong>วันนี้หยุดตรงกัน</strong>อยู่ด้วยกันให้เต็มที่`:`หยุดตรงกันครั้งหน้า <strong>${left(n)}</strong> ${WD[D(hit).getDay()]} ${short(hit)}`;
   S.near=n;talkUI();
@@ -706,6 +718,8 @@ function home(){
   $('runs').innerHTML=r.length?`<div class="runs">${r.slice(0,6).map(x=>{const k=diff(x.s,x.e)+1,h=range(x.s,x.e).map(hol).find(Boolean);
     return `<button data-day="${x.s}" class="${k>1?'long':''}"><span class="n"><small class="ging">${W[D(x.s).getDay()]}${k>1?'–'+W[D(x.e).getDay()]:''}</small>${+x.s.slice(8)}${k>1?'–'+(+x.e.slice(8)):''}</span><span class="rt"><strong>${k>1?k+' วันติด':'วัน'+WD[D(x.s).getDay()]}</strong><br><span class="muted small">${span(x.s,x.e)}<br><span>${h?esc(h):left(diff(t,x.s))}</span></span></span></button>`}).join('')}</div>`
     :`<div class="empty"><img class="s" src="a/n-calendar.webp" alt="" width="72" height="72"><p>ยังไม่มีวันหยุดที่ตรงกันใน 60 วันนี้</p><a class="btn" style="display:inline-block;text-decoration:none" href="#photo">ใส่ตารางจากรูป</a></div>`;
+
+  $('hols').innerHTML=holRuns(range(t,add(t,200))).slice(0,4).map(r=>`<li><button data-day="${r.s}"><b class="thd">${span(r.s,r.e)}</b><span><strong>${r.h}</strong><span class="muted small">${WD[D(r.s).getDay()]}${r.e!==r.s?'–'+WD[D(r.e).getDay()]:''} · ${esc(holFit(r))}</span></span><span class="muted small">${left(diff(t,r.s))}</span></button></li>`).join('');
 
   const ym=t.slice(0,7),all=range(ym+'-01',ym+'-'+daysIn(ym)),m=daysIn(ym);
   $('mTitle').textContent='วันหยุดเดือน'+MON[+ym.slice(5)-1];
@@ -730,12 +744,12 @@ function cal(){
   $('calT').innerHTML=MON[+ym.slice(5)-1]+`<small>${+ym.slice(0,4)+543}</small>`;$('duo').innerHTML=duo();
   $('toToday').hidden=ym===today().slice(0,7);$('grid').innerHTML=headRow+pad(all[0])+all.map(d=>cell(d,(w,d)=>S.days[w][d],'',S.only)).join('');
   const used=[];for(const d of all)for(const w of S.only?[S.only]:['a','b']){const x=S.days[w][d];if(x?.s==='work'){const h=shiftOf(x.t);if(!used.some(u=>u.t===h.t))used.push(h)}}used.sort((a,b)=>a.t<b.t?-1:1);used.length=Math.min(used.length,8);
-  $('key').innerHTML=(S.only?[S.only]:['a','b']).map(w=>`<span>${face(w)}${esc(nmT(w))}หยุด</span>`).join('')+(S.only?'':`<span>${face('a')}${face('b')}หยุดตรงกัน</span>`)+used.map(x=>`<span>${kimg(x.i)}${esc(nice(x.t)||'งาน')}${x.n?' '+esc(x.n):''}</span>`).join('')+'<span class="muted">ลายเฉียงคือวันลา</span>';
+  $('key').innerHTML=(S.only?[S.only]:['a','b']).map(w=>`<span>${face(w)}${esc(nmT(w))}หยุด</span>`).join('')+(S.only?'':`<span>${face('a')}${face('b')}หยุดตรงกัน</span>`)+used.map(x=>`<span>${kimg(x.i)}${esc(nice(x.t)||'งาน')}${x.n?' '+esc(x.n):''}</span>`).join('')+(all.some(hol)?`<span><b class="thd">${+all.find(hol).slice(8)}</b>วันหยุดไทย</span>`:'')+'<span class="muted">ลายเฉียงคือวันลา</span>';
   const it=[];
   runsOf(all[0],all.length-1).forEach(r=>it.push([r.s,`${+r.s.slice(8)}${r.e!==r.s?'–'+(+r.e.slice(8)):''}`,'หยุดตรงกัน']));
   Object.values(plans()).forEach(p=>{if(p.x.d<=all.at(-1)&&p.x.e>=all[0])it.push([p.x.d,String(+p.x.d.slice(8)),pName(p)])});
-  all.forEach(d=>hol(d)&&it.push([d,String(+d.slice(8)),hol(d)]));
-  $('month').innerHTML=it.sort((a,b)=>a[0]<b[0]?-1:1).map(([d,n,t])=>`<li><button data-day="${d}"><b>${n}</b><span>${esc(t)}</span></button></li>`).join('')||'<li class="muted" style="padding-top:10px">ยังไม่มีอะไร แตะวันเพื่อเริ่มลง</li>';
+  holRuns(all).forEach(r=>it.push([r.s,`${+r.s.slice(8)}${r.e!==r.s?'–'+(+r.e.slice(8)):''}`,r.h,'thd']));
+  $('month').innerHTML=it.sort((a,b)=>a[0]<b[0]?-1:1).map(([d,n,t,c])=>`<li><button data-day="${d}"><b class="${c||''}">${n}</b><span>${esc(t)}</span></button></li>`).join('')||'<li class="muted" style="padding-top:10px">ยังไม่มีอะไร แตะวันเพื่อเริ่มลง</li>';
   $('paint').hidden=!S.paint;document.body.toggleAttribute('data-paint',S.paint);$('pShift').hidden=S.pk!=='work';$('paintBtn').textContent=S.paint?'เสร็จแล้ว':'ลงหลายวัน';$('paintBtn').setAttribute('aria-pressed',S.paint);
 }
 const seg=(name,opts,val)=>opts.map(([v,l,c])=>`<label class="${c||''}"><input type="radio" name="${name}" value="${v}" ${v===val?'checked':''}><span>${esc(l)}</span></label>`).join('');
@@ -783,7 +797,7 @@ const OPEN={
   const row=w=>{const x=get(w),v=x.t?shiftOf(x.t).t:'';return `<div class="who"><h3><span class="dot" style="--c:var(--${w})"></span>${esc(nm(w))}</h3><span class="seg">${seg('s_'+w,kinds().map(([v,l])=>[v,l,'p'+w]),x.s||'')}</span><div class="hrs"><span class="seg sh p${w}" role="radiogroup" aria-label="เวลาทำงานของ${esc(nm(w))}">${shOpts('h_'+w,v,`<button type="button" data-addsh="${w}"><b>+</b>เพิ่มเวลา</button>`)}</span><label class="f">หรือพิมพ์เวลาเอง<input id="t_${w}" value="${esc(x.t)}" placeholder="เช่น 8.00-17.00" maxlength="30" autocomplete="off"></label></div></div>`};
   const ps=plans().filter(p=>p.x.d<=d&&d<=p.x.e),was=base.k,sk=dr?dr.k:was;
   const grab=()=>{const o={base,k:dlg.querySelector('[name=s_k]:checked')?.value||''};for(const w of ['a','b'])o[w]={s:dlg.querySelector(`[name=s_${w}]:checked`)?.value||'',t:norm($('t_'+w).value)};return o};
-  show(`<div><h2>${full(d)}</h2>${hol(d)?`<p class="muted">${hol(d)}</p>`:''}</div>${row('a')}${row('b')}<div class="f">สติกเกอร์<span class="seg stk" role="radiogroup" aria-label="สติกเกอร์">${[['','ไม่มี'],...Object.entries(STK)].map(([k,v])=>`<label><input type="radio" name="s_k" value="${k}" ${k===sk?'checked':''} aria-label="${v}"><span>${k?stk(k):'ไม่มี'}</span></label>`).join('')}</span></div><div class="chips">${ps.map(p=>`<button type="button" data-plan="${esc(p.id)}">${esc(pName(p))}</button>`).join('')}<button type="button" data-newplan="${d}">เพิ่มแผนวันนี้</button></div>`,()=>{
+  show(`<div><h2>${full(d)}</h2>${hol(d)?`<p><b class="thd">${+d.slice(8)}</b> ${hol(d)}</p>`:''}</div>${row('a')}${row('b')}<div class="f">สติกเกอร์<span class="seg stk" role="radiogroup" aria-label="สติกเกอร์">${[['','ไม่มี'],...Object.entries(STK)].map(([k,v])=>`<label><input type="radio" name="s_k" value="${k}" ${k===sk?'checked':''} aria-label="${v}"><span>${k?stk(k):'ไม่มี'}</span></label>`).join('')}</span></div><div class="chips">${ps.map(p=>`<button type="button" data-plan="${esc(p.id)}">${esc(pName(p))}</button>`).join('')}<button type="button" data-newplan="${d}">เพิ่มแผนวันนี้</button></div>`,()=>{
    const g=grab(),nk=g.k,ch=[];for(const w of ['a','b']){const {s,t}=g[w],o=S.days[w][d]||{};if(s!==base[w].s||t!==base[w].t)ch.push([w,{[d]:{s,t}},{[d]:{s:o.s||'',t:o.t||''}}])}
    ch.forEach(([w,m])=>saveDays(w,m));if(nk!==was)saveSt(d,nk);if(ch.length||nk!==was)toast('บันทึกแล้ว',()=>{ch.forEach(([w,,o])=>saveDays(w,o));if(nk!==was)saveSt(d,was)})});
   const f=dlg.firstChild;
