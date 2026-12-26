@@ -17,7 +17,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#f1f7fb,#141d33);--ink:light-dark(#2c3f5e,#eef2fb);--muted:light-dark(#566b86,#b2bfd8);
 --card:light-dark(#fffefb,#202c48);--line:light-dark(#d3e2ee,#3a4a70);--field:light-dark(#fff,#19243d);--tint:light-dark(#dcebf6,#2b3a5d);
---a:light-dark(#f8d984,#ecc96f);--b:light-dark(#a9d0f3,#8ab9e8);--us:light-dark(#f7c9c6,#dfa0a6);--btn:#3b6ca9;
+--a:light-dark(#f8d984,#ecc96f);--b:light-dark(#a9d0f3,#8ab9e8);--us:light-dark(#f7c9c6,#dfa0a6);--btn:#3b6ca9;--ad:light-dark(#9a6a00,#ecc96f);--bd:light-dark(#2f6fb0,#8ab9e8);
 --ust:light-dark(#b03a57,#ffafbb);--on:#26364f;--g1:light-dark(#fdeeea,#e9b4b6);--g2:light-dark(#eda9a859,#c66f8145);
 --head:Mali,Anuphan,sans-serif;--soft:0 1px 2px #2c3f5e14,0 8px 24px #2c3f5e12}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -212,15 +212,17 @@ body:has(#note:not([hidden])) .hero{min-height:clamp(560px,calc(100svh - 66px),7
 .d.solo:has(i.leave){--v:var(--a);background:repeating-linear-gradient(135deg,var(--v) 0 9px,color-mix(in srgb,var(--v) 55%,#fff) 9px 18px)}.d.fb:has(i.leave){--v:var(--b)}
 .d.solo i.off,.d.solo i.leave{background:none;height:58px;margin-bottom:-7px}.d.solo .fc{width:66px;margin-bottom:0}.d.solo s{display:none}
 .d em{font:600 14px/24px Anuphan,sans-serif;background:var(--ink);color:var(--bg);border-radius:8px;padding:0 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none;position:relative}
-.d.us em{margin-top:-14px;background:#fffdf8e8;color:var(--on)}
+.d .pl{display:grid;gap:3px;flex:none;position:relative}
+.d.us .pl{margin-top:-14px}.d.us em{background:#fffdf8e8;color:var(--on)}
+.d.us,.d.fa,.d.fb{--ad:#805600;--bd:#23598f}.d em.a{background:var(--ad)}.d em.b{background:var(--bd)}.d em.a,.d em.b{color:light-dark(#fff,var(--on))}.d:is(.us,.fa,.fb) em:is(.a,.b){color:#fff}
 .thd,.d.hol:not(.today) .num{background:var(--ust);color:light-dark(#fff,#3d1622)}
 b.thd,strong.thd{border-radius:99px;padding:0 8px;min-width:28px;text-align:center;justify-self:start;display:inline-block;white-space:nowrap}.d.hol.today .num{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ust)}.key b.thd{font:600 15px/24px var(--head)}
 .list.hols button{grid-template-columns:auto minmax(0,1fr) auto;align-items:center}.list.hols b.thd{min-width:84px;font-size:15px;line-height:28px}.hols strong{display:block}
 .d.un{box-shadow:inset 0 0 0 3px var(--ust)}
 @media(max-width:900px){.d:not(.solo) i s{display:none}}
-@media(max-width:640px){.grid{gap:3px}.d{min-height:92px;padding:3px;border-radius:12px;gap:3px}.d .num{font-size:15px;min-width:20px;height:24px;line-height:24px;padding-inline:0}.d.today .num,.d.hol .num{min-width:24px}.d .top{height:24px}.d .s{width:23px;height:23px;margin-right:-2px}.d i{height:27px;font-size:13px;border-radius:8px}.d i .fc{width:31px}.d.us i{height:58px;margin-bottom:-4px;gap:0;align-items:stretch}.d.us .fc{width:34px;height:30px}.d.us .fc:first-child{align-self:start}.d.us .fc+.fc{margin-left:-22px;align-self:end}.d.solo i.off,.d.solo i.leave{height:46px;margin-bottom:-4px}.d.solo .fc{width:46px}.d em,.d.us em{font-size:0;height:6px;border-radius:9px;margin:0 3px 2px;background:var(--ust)}.grid .icon{width:40px}}
+@media(max-width:640px){.grid{gap:3px}.d{min-height:92px;padding:3px;border-radius:12px;gap:3px}.d .num{font-size:15px;min-width:20px;height:24px;line-height:24px;padding-inline:0}.d.today .num,.d.hol .num{min-width:24px}.d .top{height:24px}.d .s{width:23px;height:23px;margin-right:-2px}.d i{height:27px;font-size:13px;border-radius:8px}.d i .fc{width:31px}.d.us i{height:58px;margin-bottom:-4px;gap:0;align-items:stretch}.d.us .fc{width:34px;height:30px}.d.us .fc:first-child{align-self:start}.d.us .fc+.fc{margin-left:-22px;align-self:end}.d.solo i.off,.d.solo i.leave{height:46px;margin-bottom:-4px}.d.solo .fc{width:46px}.d .pl,.d.us .pl{display:flex;margin:0 3px 2px}.d em,.d.us em{font-size:0;height:6px;border-radius:9px;padding:0;flex:1;background:var(--ust)}.d.us em,.d.fa em,.d.fb em{background:#b03a57}.d em.a,.d.us em.a{background:var(--ad)}.d em.b,.d.us em.b{background:var(--bd)}.grid .icon{width:40px}}
 .key{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:15px;align-items:center}
-.key span{display:flex;gap:7px;align-items:center}.key .fc+.fc{margin-left:-18px}
+.key span{display:flex;gap:7px;align-items:center}.key .fc+.fc{margin-left:-18px}.key em{width:22px;height:8px;border-radius:9px;background:var(--ink)}.key em.a{background:var(--ad)}.key em.b{background:var(--bd)}@media(max-width:640px){.key em:not(.a,.b){background:var(--ust)}}
 .paint{background:var(--tint);border-radius:18px;padding:10px 12px;margin-bottom:12px}
 .seg{display:inline-flex;flex-wrap:wrap;gap:3px;background:var(--tint);border-radius:22px;padding:4px;border:0;margin:0}.paint .seg{background:var(--card)}
 .seg label{position:relative;cursor:pointer}
@@ -281,6 +283,12 @@ b.thd,strong.thd{border-radius:99px;padding:0 8px;min-width:28px;text-align:cent
 .plan.first .txt{padding-left:clamp(18px,3vw,36px)}.plan.first h3{font-size:clamp(22px,3vw,32px)}.plan.first .big{font-size:clamp(56px,9vw,104px);padding-right:clamp(16px,3vw,40px)}
 @media(max-width:640px){.plan{grid-template-columns:92px minmax(0,1fr) auto}.plan .art .s{width:58px;height:58px}.plan .txt{padding-left:14px}.plan .big{padding-right:14px;font-size:34px}
 .plan.first{grid-template-columns:minmax(0,1fr) auto}.plan.first .art{grid-column:1/-1;height:200px}.plan.first .duo .ch{height:206px}.plan.first .big{font-size:60px}.plan.first .art>.s{left:12px;top:12px;width:48px;height:48px}}
+.pv{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:10px}
+.pv button{width:100%;min-height:76px;display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;background:var(--card);border-radius:20px;padding:10px 16px 10px 10px;box-shadow:var(--soft),0 0 0 1px var(--line)}
+.pv .fc,.bz .fc{border-radius:50%;background-color:var(--c)}.pv .fc{width:56px;aspect-ratio:1}.pv strong{display:block}.pv .muted{display:block}
+.pv b{font:600 26px/1 var(--head);text-align:center;color:var(--muted)}.pv b small{display:block;font:600 14px Anuphan,sans-serif;margin-top:4px}
+#solo h3{margin-top:26px}.bz{display:flex;gap:7px;align-items:center;font-size:14px;font-weight:600;line-height:1.35;margin-top:3px}.bz .fc{width:26px;aspect-ratio:1;flex:none}
+.list .dot,.chips .dot{display:inline-block;width:12px;height:12px;margin-right:6px}
 .empty{border-radius:24px;padding:26px;text-align:center;margin-top:16px;background:var(--card);box-shadow:var(--soft)}
 .empty .s{width:76px;height:76px;margin:0 auto 8px}.empty .btn{margin-top:12px}
 
@@ -384,7 +392,7 @@ body[data-v=calendar][data-paint] nav{display:none}body[data-v=calendar][data-pa
   <div class="wrap sec p"><h2>สองอาทิตย์นี้</h2><div class="fort" id="flags"></div></div>
   <div class="wrap sec two p">
     <div><div class="row between"><h2>วันหยุดที่ตรงกัน</h2><span class="muted">60 วันข้างหน้า</span></div><div id="runs"></div></div>
-    <div><div class="row between"><h2>รออะไรกันอยู่</h2><button class="btn" data-plan="">เพิ่มแผน</button></div><div id="upnext"></div></div>
+    <div><div class="row between"><h2>รออะไรกันอยู่</h2><button class="btn" data-plan="">เพิ่มแผน</button></div><div id="upnext"></div><div id="solo"></div></div>
   </div>
   <div class="wrap sec p"><h2>วันหยุดไทยที่จะถึง</h2><ul class="list hols" id="hols"></ul></div>
   <div class="wrap band" style="padding-bottom:36px"><div class="sheet"><h2 id="mTitle"></h2><div class="bars" id="bars"></div></div></div>
@@ -438,6 +446,7 @@ body[data-v=calendar][data-paint] nav{display:none}body[data-v=calendar][data-pa
 <section id="v-plans" class="wrap sec" hidden>
   <div class="row between"><h2>แผนของเรา</h2><button class="btn" id="addPlan">เพิ่มแผน</button></div>
   <div id="planList"></div>
+  <div id="soloList"></div><div id="pastList"></div>
 </section>
 </main>
 </div>
@@ -459,7 +468,7 @@ const MON='มกราคม กุมภาพันธ์ มีนาคม 
 const MO='ม.ค. ก.พ. มี.ค. เม.ย. พ.ค. มิ.ย. ก.ค. ส.ค. ก.ย. ต.ค. พ.ย. ธ.ค.'.split(' ');
 const WD='อาทิตย์ จันทร์ อังคาร พุธ พฤหัสบดี ศุกร์ เสาร์'.split(' '), W='อา จ อ พ พฤ ศ ส'.split(' ');
 const KIND={work:'ทำงาน',off:'หยุด',leave:'ลา','':'ยังไม่รู้'};
-const TYPE={date:'เดต',trip:'ทริป',anniv:'วันครบรอบ',birthday:'วันเกิด',other:'อื่น ๆ'};
+const TYPE={date:'เดต',trip:'ทริป',anniv:'วันครบรอบ',birthday:'วันเกิด',other:'อื่น ๆ'}, SOLO={errand:'ธุระ',pals:'กับเพื่อน',family:'ครอบครัว',trip:'ทริป',other:'อื่น ๆ'}; // SOLO: kinds of plan for one person alone
 // วันหยุดไทยที่ตรงวันเดิมทุกปี
 const HOL={'01-01':'วันขึ้นปีใหม่','04-06':'วันจักรี','04-13':'สงกรานต์','04-14':'สงกรานต์','04-15':'สงกรานต์','05-01':'วันแรงงาน','05-04':'วันฉัตรมงคล','06-03':'วันเฉลิมฯ พระราชินี','07-28':'วันเฉลิมฯ ร.10','08-12':'วันแม่','10-13':'วันนวมินทรมหาราช','10-23':'วันปิยมหาราช','12-05':'วันพ่อ','12-10':'วันรัฐธรรมนูญ','12-31':'วันสิ้นปี'};
 // วันหยุดไทยที่เปลี่ยนทุกปี: วันพระใหญ่ วันชดเชย วันหยุดพิเศษ (2570 ตามประกาศ ธปท. 37/2569; 2571 มีแค่วันพระใหญ่ ยังไม่ประกาศวันชดเชย)
@@ -573,7 +582,7 @@ const face=(w,m)=>{const o=S.me?.[w]||{},f=m===undefined?0:mood(m).f??-1,k=pick(
   return `<span class="fc${c?' n':o.acc==='hat'?' mid':''}"${c?` style="--y:${c[0]-up};--w:${c[1]+up*1.15}"`:''}><span class="ch" style="${url(layers(o,w,f).l,f)}"></span></span>`};
 const tall=o=>o.animal==='rabbit'&&o.breed!=='lop'||o.acc==='hat'||o.acc==='crown'||o.animal==='person'&&o.hair==='bun';
 const duo=happy=>pal(S.me?.a,'a',happy)+pal(S.me?.b,'b',happy);
-const ART={date:'basket',trip:'trip',anniv:'bouquet',birthday:'cake',other:'star'};
+const ART={date:'basket',trip:'trip',anniv:'bouquet',birthday:'cake',other:'star',errand:'bag',pals:'cafe',family:'food'};
 const art=(p,more='')=>{const t=pick(ART,p.type);return `<span class="art" style="${url([more?'strip-day':'t-'+t])}">${stk(S.st[p.x.d]||ART[t])}${more}</span>`};
 /* ---- stickers ---- */
 const STK={heart:'หัวใจ',star:'ดาว',food:'กินข้าว',cake:'เค้ก',film:'ดูหนัง',trip:'ไปเที่ยว',cafe:'คาเฟ่',paw:'อุ้งเท้า',sleep:'นอนยาว',sport:'ออกกำลัง',basket:'ปิกนิก',bouquet:'ช่อดอกไม้',gift:'ของขวัญ'};
@@ -634,7 +643,7 @@ function demo(){
   days.b[add(t,4)].s='leave';
   const now=Date.now();
   return {talk:[{id:'t1',w:'b',m:'miss',x:'คิดถึงนะ เลิกงานแล้วโทรหา',at:now-9e5},{id:'t2',w:'a',m:'hungry',x:'หิวแล้ว 🍜 เย็นนี้กินอะไรดี',at:now-42e5},{id:'t3',w:'b',m:'happy',x:'ถึงที่ทำงานแล้วน้า',at:now-9e6}],me:{a:{name:'มิ้นท์',animal:'cat',breed:'calico',acc:'bow'},b:{name:'ต้น',animal:'dog',breed:'shiba',acc:'none'},since:add(t,-812),shifts:[{i:'sun',t:'08:00-17:00',n:'ออฟฟิศ'},{i:'dawn',t:'07:00-15:00',n:'กะเช้า'},{i:'cloud',t:'15:00-23:00',n:'กะบ่าย'},{i:'shop',t:'10:00-20:00',n:''}]},days,st:{[add(t,2)]:'cafe',[add(t,6)]:'star',[add(t,-3)]:'food',[hit]:'trip'},
-    plans:{p1:{title:'เคานต์ดาวน์ปีใหม่',type:'date',date:y+'-12-31',time:'20:00',yearly:true,note:''},p2:{title:'ไปทะเลหัวหิน',type:'trip',date:hit,end:add(hit,1),note:'จองที่พักริมหาด'},p3:{title:'วันเกิดต้น',type:'birthday',date:(y-28)+add(t,47).slice(4),yearly:true,note:''}}};
+    plans:{p1:{title:'เคานต์ดาวน์ปีใหม่',type:'date',date:y+'-12-31',time:'20:00',yearly:true,note:''},p2:{title:'ไปทะเลหัวหิน',type:'trip',date:hit,end:add(hit,1),note:'จองที่พักริมหาด'},p3:{title:'วันเกิดต้น',type:'birthday',date:(y-28)+add(t,47).slice(4),yearly:true,note:''},p4:{title:'กินข้าวกับเพื่อนที่ทำงาน',who:'b',type:'pals',date:add(t,4),time:'18:00',note:''}}};
 }
 
 /* ---- storage: shared db, or this browser when the page runs outside Claude ---- */
@@ -686,14 +695,19 @@ function next(p){ // next occurrence that is not over
   return {d,e:add(d,len),n:diff(t,d),years:+d.slice(0,4)-+p.date.slice(0,4)};
 }
 function plans(){
-  const l=Object.entries(S.plans).map(([id,p])=>({id,...p,x:next(p)}));
+  const l=Object.entries(S.plans).map(([id,p])=>({id,...p,who:p.who==='a'||p.who==='b'?p.who:'',x:next(p)})); // who: '' is a plan for both, 'a' or 'b' is that person's own
   if(S.me?.since&&okDate(S.me.since)){const p={title:'ครบรอบของเรา',type:'anniv',date:S.me.since,yearly:true};l.push({id:'_since',...p,x:next(p)})}
   return l.sort((a,b)=>a.x.d<b.x.d?-1:1);
 }
-const coming=()=>plans().filter(p=>p.x.e>=today());
+const coming=()=>plans().filter(p=>!p.who&&p.x.e>=today());
+const own=(d,e=d)=>plans().filter(p=>p.who&&p.x.d<=e&&p.x.e>=d); // one person's own plans that touch these days
+const busy=(d,e)=>['a','b'].filter(w=>own(d,e).some(p=>p.who===w)).map(nm).join(' และ ');
 const pName=p=>p.title+(p.yearly&&p.x.years>0&&(p.type==='anniv'||p.type==='birthday')?(p.type==='anniv'?' '+p.x.years+' ปี':' ครบ '+p.x.years+' ปี'):'');
 function fit(p){
   const ds=range(p.x.d,p.x.e),out=[];
+  if(p.who){const w=p.who,x=ds.filter(d=>st(w,d)==='work').length,u=ds.filter(both).length;
+    return x?nm(w)+' ทำงาน'+(ds.length>1?' '+x+' วัน':'วันนั้น'):u?'ตรงกับวันหยุดของทั้งคู่'+(ds.length>1&&u<ds.length?' '+u+' วัน':''):ds.every(d=>free(w,d))?nm(w)+' หยุด':'ยังไม่ได้ลงตาราง'}
+  const bz=busy(p.x.d,p.x.e);if(bz)out.push(bz+' มีแผนส่วนตัวชนกัน');
   for(const w of ['a','b']){const x=ds.filter(d=>st(w,d)==='work');if(x.length)out.push(nm(w)+' ทำงาน '+(x.length>2?x.length+' วัน':x.map(short).join(', ')))}
   if(out.length)return out.join(' · ');
   return ds.every(both)?'หยุดตรงกัน'+(ds.length>1?'ครบ '+ds.length+' วัน':''):'ยังลงตารางไม่ครบ';
@@ -701,7 +715,7 @@ function fit(p){
 const left=n=>n<=0?'วันนี้':n===1?'พรุ่งนี้':'อีก '+n.toLocaleString()+' วัน';
 
 /* ---- home ---- */
-function runsOf(from,n){const r=[];range(from,add(from,n)).filter(both).forEach(d=>{const l=r.at(-1);l&&add(l.e,1)===d?l.e=d:r.push({s:d,e:d})});return r}
+function runsOf(from,n,ok=both){const r=[];range(from,add(from,n)).filter(ok).forEach(d=>{const l=r.at(-1);l&&add(l.e,1)===d?l.e=d:r.push({s:d,e:d})});return r}
 function home(){
   const t=today(),hit=range(t,add(t,370)).find(both),n=hit?diff(t,hit):99;
   const c=coming(),f=c[0];
@@ -712,16 +726,17 @@ function home(){
   $('flags').innerHTML=range(t,add(t,13)).map(d=>{const A=free('a',d),B=free('b',d);
     return `<button class="${A&&B?'ging':A?'A':B?'B':''}" data-day="${d}" aria-label="${full(d)} ${hol(d)} ${esc(nm('a'))} ${KIND[st('a',d)]} ${esc(nm('b'))} ${KIND[st('b',d)]}"><span>${d===t?'วันนี้':W[D(d).getDay()]}</span><strong${hol(d)?' class="thd"':''}>${+d.slice(8)}</strong><div>${A?face('a'):''}${B?face('b'):''}</div></button>`}).join('');
   $('say').hidden=false;
-  $('say').innerHTML=!hit?`ยังไม่เจอวันหยุดที่ตรงกัน<br><a href="#photo">ใส่ตารางจากรูป</a>`:n===0?`<strong>วันนี้หยุดตรงกัน</strong>อยู่ด้วยกันให้เต็มที่`:`หยุดตรงกันครั้งหน้า <strong>${left(n)}</strong> ${WD[D(hit).getDay()]} ${short(hit)}`;
+  $('say').innerHTML=!hit?`ยังไม่เจอวันหยุดที่ตรงกัน<br><a href="#photo">ใส่ตารางจากรูป</a>`:n===0?`<strong>วันนี้หยุดตรงกัน</strong>${busy(t)?esc(busy(t))+' มีแผนส่วนตัว':'อยู่ด้วยกันให้เต็มที่'}`:`หยุดตรงกันครั้งหน้า <strong>${left(n)}</strong> ${WD[D(hit).getDay()]} ${short(hit)}`;
   S.near=n;talkUI();
   $('pals').style.setProperty('--gp',n===0?.168:n<8?.188:.205);$('pals').style.setProperty('--lean',n===0?'-4deg':'0deg');
   $('now').textContent=full(t).replace(/ \d+$/,'');$('now').dateTime=t;
   const ok=S.me?.since&&okDate(S.me.since)&&S.me.since<=t;$('since').hidden=!ok;if(ok)$('since').textContent=`คบกันมา ${diff(S.me.since,t).toLocaleString()} วัน`;
   $('upnext').innerHTML=c.length>1?`<ul class="up">${c.slice(1,5).map(p=>`<li><button data-plan="${esc(p.id)}">${art(p)}<span><strong>${esc(pName(p))}</strong><span class="muted small">${span(p.x.d,p.x.e)} · ${esc(fit(p))}</span></span><b>${Math.max(p.x.n,0)}<small>วัน</small></b></button></li>`).join('')}</ul>`:`<p class="muted" style="margin-top:14px">${f?'มีแผนเดียวตอนนี้ เพิ่มเรื่องต่อไปได้เลย':'ยังไม่มีแผน'}</p>`;
+  const me1=plans().filter(p=>p.who&&p.x.e>=t);$('solo').innerHTML=me1.length?`<h3>แผนส่วนตัว</h3>${ownList(me1.slice(0,3))}`:'';
 
   const r=runsOf(t,60);
   $('runs').innerHTML=r.length?`<div class="runs">${r.slice(0,6).map(x=>{const k=diff(x.s,x.e)+1,h=range(x.s,x.e).map(hol).find(Boolean);
-    return `<button data-day="${x.s}" class="${k>1?'long':''}"><span class="n"><small class="ging">${W[D(x.s).getDay()]}${k>1?'–'+W[D(x.e).getDay()]:''}</small>${+x.s.slice(8)}${k>1?'–'+(+x.e.slice(8)):''}</span><span class="rt"><strong>${k>1?k+' วันติด':'วัน'+WD[D(x.s).getDay()]}</strong><br><span class="muted small">${span(x.s,x.e)}<br><span>${h?esc(h):left(diff(t,x.s))}</span></span></span></button>`}).join('')}</div>`
+    return `<button data-day="${x.s}" class="${k>1?'long':''}"><span class="n"><small class="ging">${W[D(x.s).getDay()]}${k>1?'–'+W[D(x.e).getDay()]:''}</small>${+x.s.slice(8)}${k>1?'–'+(+x.e.slice(8)):''}</span><span class="rt"><strong>${k>1?k+' วันติด':'วัน'+WD[D(x.s).getDay()]}</strong><br><span class="muted small">${span(x.s,x.e)}<br><span>${h?esc(h):left(diff(t,x.s))}</span></span>${['a','b'].map(w=>[w,own(x.s,x.e).filter(p=>p.who===w)]).filter(([,l])=>l.length).map(([w,l])=>`<span class="bz" style="--c:var(--${w})">${face(w)}<span>${esc(l[0].title)}${l.length>1?' +'+(l.length-1):''}</span></span>`).join('')}</span></button>`}).join('')}</div>`
     :`<div class="empty"><img class="s" src="a/n-calendar.webp" alt="" width="72" height="72"><p>ยังไม่มีวันหยุดที่ตรงกันใน 60 วันนี้</p><a class="btn" style="display:inline-block;text-decoration:none" href="#photo">ใส่ตารางจากรูป</a></div>`;
 
   $('hols').innerHTML=holRuns(range(t,add(t,200))).slice(0,4).map(r=>`<li><button data-day="${r.s}"><b class="thd">${span(r.s,r.e)}</b><span><strong>${r.h}</strong><span class="muted small">${WD[D(r.s).getDay()]}${r.e!==r.s?'–'+WD[D(r.e).getDay()]:''} · ${esc(holFit(r))}</span></span><span class="muted small">${left(diff(t,r.s))}</span></button></li>`).join('');
@@ -737,10 +752,10 @@ function tick(){const e=$('tick');if(!e)return;const [d,h]=e.dataset.to.split('T
 
 /* ---- calendar ---- */
 function cell(d,get,extra='',only=''){ // two labelled rows, one per person; "only" shows a single person
-  const X={a:get('a',d),b:get('b',d)},fr=x=>x?.s==='off'||x?.s==='leave',u=!only&&fr(X.a)&&fr(X.b),p=plans().find(p=>p.x.d<=d&&d<=p.x.e)||null,h=hol(d);
+  const X={a:get('a',d),b:get('b',d)},fr=x=>x?.s==='off'||x?.s==='leave',u=!only&&fr(X.a)&&fr(X.b),on=plans().filter(p=>p.x.d<=d&&d<=p.x.e),ps=[on.find(p=>!p.who),...['a','b'].map(w=>only&&only!==w?null:on.find(p=>p.who===w))].filter(Boolean),h=hol(d);
   const say=x=>KIND[x?.s||'']+(x?.s==='work'&&x.t?' '+esc(nice(shiftOf(x.t).t)):'');
   const row=w=>{const x=X[w],hc=x?.s==='work'?hrsCell(x.t):[''];return `<i class="${w} ${x?.s||''} ${hc[0]}">${!x?.s?'':x.s==='work'?hc[1]:face(w)+`<s>${KIND[x.s]}</s>`}</i>`};
-  return `<button class="d${u?' us':''}${only?' solo':''}${only&&fr(X[only])?' f'+only:''}${h?' hol':''}${d===today()?' today':''} ${extra}" data-c="${d}" aria-label="${full(d)} ${h} ${only==='b'?'':esc(nm('a'))+' '+say(X.a)} ${only==='a'?'':esc(nm('b'))+' '+say(X.b)}${p?' '+esc(p.title):''}"><span class="top"><span class="num">${+d.slice(8)}</span>${stk(S.st[d])}</span>${u?`<i>${face('a')}${face('b')}</i>`:only?row(only):row('a')+row('b')}${p?`<em>${esc(p.title)}</em>`:''}</button>`;
+  return `<button class="d${u?' us':''}${only?' solo':''}${only&&fr(X[only])?' f'+only:''}${h?' hol':''}${d===today()?' today':''} ${extra}" data-c="${d}" aria-label="${full(d)} ${h} ${only==='b'?'':esc(nm('a'))+' '+say(X.a)} ${only==='a'?'':esc(nm('b'))+' '+say(X.b)}${ps.map(p=>' '+(p.who?'แผนของ'+esc(nmT(p.who))+' ':'')+esc(p.title)).join('')}"><span class="top"><span class="num">${+d.slice(8)}</span>${stk(S.st[d])}</span>${u?`<i>${face('a')}${face('b')}</i>`:only?row(only):row('a')+row('b')}${ps.length?`<span class="pl">${ps.map(p=>`<em class="${p.who}">${esc(p.title)}</em>`).join('')}</span>`:''}</button>`;
 }
 const headRow=W.map(w=>`<b>${w}</b>`).join('');
 const pad=d=>D(d).getDay()?`<span style="grid-column:span ${D(d).getDay()}"></span>`:'';
@@ -749,12 +764,12 @@ function cal(){
   $('calT').innerHTML=MON[+ym.slice(5)-1]+`<small>${+ym.slice(0,4)+543}</small>`;$('duo').innerHTML=duo();
   $('toToday').hidden=ym===today().slice(0,7);$('grid').innerHTML=headRow+pad(all[0])+all.map(d=>cell(d,(w,d)=>S.days[w][d],'',S.only)).join('');
   const used=[];for(const d of all)for(const w of S.only?[S.only]:['a','b']){const x=S.days[w][d];if(x?.s==='work'){const h=shiftOf(x.t);if(!used.some(u=>u.t===h.t))used.push(h)}}used.sort((a,b)=>a.t<b.t?-1:1);used.length=Math.min(used.length,8);
-  $('key').innerHTML=(S.only?[S.only]:['a','b']).map(w=>`<span>${face(w)}${esc(nmT(w))}หยุด</span>`).join('')+(S.only?'':`<span>${face('a')}${face('b')}หยุดตรงกัน</span>`)+used.map(x=>`<span>${kimg(x.i)}${esc(nice(x.t)||'งาน')}${x.n?' '+esc(x.n):''}</span>`).join('')+(all.some(hol)?`<span><b class="thd">${+all.find(hol).slice(8)}</b>วันหยุดไทย</span>`:'')+'<span class="muted">ลายเฉียงคือวันลา</span>';
+  $('key').innerHTML=(S.only?[S.only]:['a','b']).map(w=>`<span>${face(w)}${esc(nmT(w))}หยุด</span>`).join('')+(S.only?'':`<span>${face('a')}${face('b')}หยุดตรงกัน</span>`)+used.map(x=>`<span>${kimg(x.i)}${esc(nice(x.t)||'งาน')}${x.n?' '+esc(x.n):''}</span>`).join('')+(all.some(hol)?`<span><b class="thd">${+all.find(hol).slice(8)}</b>วันหยุดไทย</span>`:'')+['','a','b'].filter(w=>(!S.only||!w||w===S.only)&&plans().some(p=>p.who===w&&p.x.d<=all.at(-1)&&p.x.e>=all[0])).map(w=>`<span><em class="${w}"></em>${w?'แผนของ'+esc(nmT(w)):'แผนของเรา'}</span>`).join('')+'<span class="muted">ลายเฉียงคือวันลา</span>';
   const it=[];
   runsOf(all[0],all.length-1).forEach(r=>it.push([r.s,`${+r.s.slice(8)}${r.e!==r.s?'–'+(+r.e.slice(8)):''}`,'หยุดตรงกัน']));
-  Object.values(plans()).forEach(p=>{if(p.x.d<=all.at(-1)&&p.x.e>=all[0])it.push([p.x.d,String(+p.x.d.slice(8)),pName(p)])});
+  Object.values(plans()).forEach(p=>{if(p.x.d<=all.at(-1)&&p.x.e>=all[0]&&(!S.only||!p.who||p.who===S.only))it.push([p.x.d,String(+p.x.d.slice(8)),(p.who?nm(p.who)+': ':'')+pName(p),'',p.who])});
   holRuns(all).forEach(r=>it.push([r.s,`${+r.s.slice(8)}${r.e!==r.s?'–'+(+r.e.slice(8)):''}`,r.h,'thd']));
-  $('month').innerHTML=it.sort((a,b)=>a[0]<b[0]?-1:1).map(([d,n,t,c])=>`<li><button data-day="${d}"><b class="${c||''}">${n}</b><span>${esc(t)}</span></button></li>`).join('')||'<li class="muted" style="padding-top:10px">ยังไม่มีอะไร แตะวันเพื่อเริ่มลง</li>';
+  $('month').innerHTML=it.sort((a,b)=>a[0]<b[0]?-1:1).map(([d,n,t,c,w])=>`<li><button data-day="${d}"><b class="${c||''}">${n}</b><span>${w?dot(w):''}${esc(t)}</span></button></li>`).join('')||'<li class="muted" style="padding-top:10px">ยังไม่มีอะไร แตะวันเพื่อเริ่มลง</li>';
   $('paint').hidden=!S.paint;document.body.toggleAttribute('data-paint',S.paint);$('pShift').hidden=S.pk!=='work';$('paintBtn').textContent=S.paint?'เสร็จแล้ว':'ลงหลายวัน';$('paintBtn').setAttribute('aria-pressed',S.paint);
 }
 const seg=(name,opts,val)=>opts.map(([v,l,c])=>`<label class="${c||''}"><input type="radio" name="${name}" value="${v}" ${v===val?'checked':''}><span>${esc(l)}</span></label>`).join('');
@@ -763,11 +778,14 @@ const kinds=()=>Object.entries(KIND);
 function segs(){$('vWho').innerHTML=seg('vw',[['','ทั้งคู่'],...people()],S.only);$('pWho').innerHTML=seg('pw',people(),S.pw);$('pKind').innerHTML=seg('pk',kinds(),S.pk);if(!SH().some(x=>x.t===S.pt))S.pt=SH()[0]?.t||'';$('pShift').innerHTML=shOpts('pt',S.pt,'<button type="button" data-newsh><b>+</b>เพิ่มเวลา</button>');$('rWho').innerHTML=seg('rw',people(),S.rw)}
 
 /* ---- plans view ---- */
+const dot=w=>`<span class="dot" style="--c:var(--${w})"></span>`;
+const ownList=l=>`<ul class="pv">${l.map(p=>`<li><button data-plan="${esc(p.id)}" style="--c:var(--${p.who})">${face(p.who)}<span><strong>${esc(pName(p))}</strong><span class="muted small">${esc(nm(p.who))} · ${SOLO[p.type]||TYPE[p.type]||'แผนส่วนตัว'} · ${span(p.x.d,p.x.e)}${p.time?' '+esc(p.time):''}</span>${p.x.e>=today()?`<span class="muted small">${esc(fit(p))}</span>`:''}${p.note?`<span class="muted small">${esc(p.note)}</span>`:''}</span><b>${p.x.e<today()?'':p.x.n<=0?'<small>วันนี้</small>':p.x.n.toLocaleString()+'<small>วัน</small>'}</b></button></li>`).join('')}</ul>`;
 function planView(){
-  const l=plans(),t=today(),on=l.filter(p=>p.x.e>=t),old=l.filter(p=>p.x.e<t).reverse();
+  const every=plans(),l=every.filter(p=>!p.who),t=today(),mo=every.filter(p=>p.who),mon=mo.filter(p=>p.x.e>=t),mold=mo.filter(p=>p.x.e<t).reverse(),on=l.filter(p=>p.x.e>=t),old=l.filter(p=>p.x.e<t).reverse();
   const card=(p,i)=>`<button class="plan sheet${i===0&&p.x.e>=t?' first':''}" data-plan="${esc(p.id)}">${art(p,i===0&&p.x.e>=t?`<span class="duo">${duo(true)}</span>`:'')}<span class="txt"><h3>${esc(pName(p))}</h3><span class="muted">${TYPE[p.type]||''} · ${span(p.x.d,p.x.e)}${p.time?' '+esc(p.time):''}</span>${p.x.e>=t?`<p class="fit">${esc(fit(p))}</p>`:''}${p.note?`<p class="muted small">${esc(p.note)}</p>`:''}</span><span class="big">${p.x.e<t?'':p.x.n<=0?'<small>ถึงแล้ว</small>':p.x.n.toLocaleString()+'<small>วัน</small>'}</span></button>`;
-  $('planList').innerHTML=(on.length?`<div class="plans">${on.map(card).join('')}<button class="more" data-plan=""><img class="ic" src="a/n-plans.webp" alt="" width="52" height="52">เพิ่มแผนใหม่</button></div>`:`<div class="empty">${stk('basket')}<h3>ยังไม่มีแผน</h3><p class="muted">เริ่มจากเดตวันหยุดที่ตรงกันครั้งหน้าก็ได้</p><button class="btn" data-plan="">เพิ่มแผน</button></div>`)
-    +(old.length?`<h3 style="margin-top:32px">ผ่านมาแล้ว</h3><div class="plans">${old.map(card).join('')}</div>`:'');
+  $('planList').innerHTML=(on.length?`<div class="plans">${on.map(card).join('')}<button class="more" data-plan=""><img class="ic" src="a/n-plans.webp" alt="" width="52" height="52">เพิ่มแผนใหม่</button></div>`:`<div class="empty">${stk('basket')}<h3>ยังไม่มีแผน</h3><p class="muted">เริ่มจากเดตวันหยุดที่ตรงกันครั้งหน้าก็ได้</p><button class="btn" data-plan="">เพิ่มแผน</button></div>`);
+  $('soloList').innerHTML=`<div class="row between" style="margin-top:36px"><h2>แผนส่วนตัว</h2><button class="btn soft" data-plan="" data-who="${mine()||'a'}">เพิ่มแผนส่วนตัว</button></div>${mon.length?ownList(mon):'<p class="muted" style="margin-top:8px">ธุระหรือนัดกับเพื่อนที่ไปคนเดียว ใส่ไว้ให้อีกคนรู้ว่าไม่ว่างวันไหน</p>'}`;
+  $('pastList').innerHTML=old.length||mold.length?`<h3 style="margin-top:36px">ผ่านมาแล้ว</h3>${old.length?`<div class="plans">${old.map(card).join('')}</div>`:''}${mold.length?ownList(mold):''}`:'';
 }
 
 /* ---- dialogs ---- */
@@ -802,7 +820,7 @@ const OPEN={
   const row=w=>{const x=get(w),v=x.t?shiftOf(x.t).t:'';return `<div class="who"><h3><span class="dot" style="--c:var(--${w})"></span>${esc(nm(w))}</h3><span class="seg">${seg('s_'+w,kinds().map(([v,l])=>[v,l,'p'+w]),x.s||'')}</span><div class="hrs"><span class="seg sh p${w}" role="radiogroup" aria-label="เวลาทำงานของ${esc(nm(w))}">${shOpts('h_'+w,v,`<button type="button" data-addsh="${w}"><b>+</b>เพิ่มเวลา</button>`)}</span><label class="f">หรือพิมพ์เวลาเอง<input id="t_${w}" value="${esc(x.t)}" placeholder="เช่น 8.00-17.00" maxlength="30" autocomplete="off"></label></div></div>`};
   const ps=plans().filter(p=>p.x.d<=d&&d<=p.x.e),was=base.k,sk=dr?dr.k:was;
   const grab=()=>{const o={base,k:dlg.querySelector('[name=s_k]:checked')?.value||''};for(const w of ['a','b'])o[w]={s:dlg.querySelector(`[name=s_${w}]:checked`)?.value||'',t:norm($('t_'+w).value)};return o};
-  show(`<div><h2>${full(d)}</h2>${hol(d)?`<p><b class="thd">${+d.slice(8)}</b> ${hol(d)}</p>`:''}</div>${row('a')}${row('b')}<div class="f">สติกเกอร์<span class="seg stk" role="radiogroup" aria-label="สติกเกอร์">${[['','ไม่มี'],...Object.entries(STK)].map(([k,v])=>`<label><input type="radio" name="s_k" value="${k}" ${k===sk?'checked':''} aria-label="${v}"><span>${k?stk(k):'ไม่มี'}</span></label>`).join('')}</span></div><div class="chips">${ps.map(p=>`<button type="button" data-plan="${esc(p.id)}">${esc(pName(p))}</button>`).join('')}<button type="button" data-newplan="${d}">เพิ่มแผนวันนี้</button></div>`,()=>{
+  show(`<div><h2>${full(d)}</h2>${hol(d)?`<p><b class="thd">${+d.slice(8)}</b> ${hol(d)}</p>`:''}</div>${row('a')}${row('b')}<div class="f">สติกเกอร์<span class="seg stk" role="radiogroup" aria-label="สติกเกอร์">${[['','ไม่มี'],...Object.entries(STK)].map(([k,v])=>`<label><input type="radio" name="s_k" value="${k}" ${k===sk?'checked':''} aria-label="${v}"><span>${k?stk(k):'ไม่มี'}</span></label>`).join('')}</span></div><div class="chips">${ps.map(p=>`<button type="button" data-plan="${esc(p.id)}">${p.who?dot(p.who)+esc(nm(p.who))+': ':''}${esc(pName(p))}</button>`).join('')}<button type="button" data-newplan="${d}">เพิ่มแผนวันนี้</button></div>`,()=>{
    const g=grab(),nk=g.k,ch=[];for(const w of ['a','b']){const {s,t}=g[w],o=S.days[w][d]||{};if(s!==base[w].s||t!==base[w].t)ch.push([w,{[d]:{s,t}},{[d]:{s:o.s||'',t:o.t||''}}])}
    ch.forEach(([w,m])=>saveDays(w,m));if(nk!==was)saveSt(d,nk);if(ch.length||nk!==was)toast('บันทึกแล้ว',()=>{ch.forEach(([w,,o])=>saveDays(w,o));if(nk!==was)saveSt(d,was)})});
   const f=dlg.firstChild;
@@ -830,19 +848,26 @@ const OPEN={
   dlg.firstChild.onchange=e=>{if(e.target.name==='h_i')$('kbig').innerHTML=kimg(e.target.value)};
  },
  plan(a){
-  const [id,date]=a;if(!ROOM.on()&&!S.plans[id])return open_('start');if(id==='_since')return OPEN.setup();
+  const [id,date,w0]=a;if(!ROOM.on()&&!S.plans[id])return open_('start');if(id==='_since')return OPEN.setup();
   const p=S.plans[id]||{title:'',type:'date',date:date||'',end:'',time:'',yearly:false,note:''};
-  const sug=id?[]:runsOf(today(),90).slice(0,5);
-  show(`<h2>${id?'แก้แผน':'เพิ่มแผน'}</h2><label class="f">จะทำอะไรกัน<input id="f_title" required maxlength="80" value="${esc(p.title)}" placeholder="เช่น ดูหนัง ไปเชียงใหม่"></label>
-  <span class="seg types" role="radiogroup" aria-label="ประเภทแผน">${Object.entries(TYPE).map(([k,l])=>`<label><input type="radio" name="f_type" value="${k}" ${k===p.type?'checked':''}><span>${stk(ART[k])}${l}</span></label>`).join('')}</span>
-  ${sug.length?`<div class="f">วันที่หยุดตรงกัน<div class="chips">${sug.map(r=>`<button type="button" data-pick="${r.s},${r.e}">${span(r.s,r.e)}</button>`).join('')}</div></div>`:''}
+  let w=p.who==='a'||p.who==='b'?p.who:id?'':w0||'';
+  show(`<h2>${id?'แก้แผน':'เพิ่มแผน'}</h2><div class="f">แผนของใคร<span class="seg" id="f_who" role="radiogroup" aria-label="แผนของใคร">${seg('f_w',[['','เราสองคน'],...people()],w)}</span><small id="f_hint"></small></div>
+  <label class="f"><span id="f_what"></span><input id="f_title" required maxlength="80" value="${esc(p.title)}"></label>
+  <span class="seg types" role="radiogroup" aria-label="ประเภทแผน" id="f_types"></span>
+  <div class="f" id="f_sug"></div>
   <div class="row" style="align-items:end"><label class="f" style="flex:1 1 150px">วันเริ่ม<input type="date" id="f_date" required value="${esc(p.date)}"></label><label class="f" style="flex:1 1 150px">วันจบ (ถ้ามี)<input type="date" id="f_end" value="${esc(p.end)}"></label><label class="f" style="flex:1 1 110px">เวลา<input type="time" id="f_time" value="${esc(p.time)}"></label></div>
   <label class="row" style="min-height:44px"><input type="checkbox" id="f_year" ${p.yearly?'checked':''} style="width:22px;height:22px;accent-color:var(--us)">วนทุกปี</label>
   <label class="f">โน้ต<textarea id="f_note" rows="2" maxlength="500">${esc(p.note)}</textarea></label>`,()=>{
-   const v={title:$('f_title').value.trim(),type:dlg.querySelector('[name=f_type]:checked')?.value||'other',date:$('f_date').value,end:$('f_end').value,time:$('f_time').value,yearly:$('f_year').checked,note:$('f_note').value.trim()};
+   const v={title:$('f_title').value.trim(),...(w?{who:w}:{}),type:dlg.querySelector('[name=f_type]:checked')?.value||'other',date:$('f_date').value,end:$('f_end').value,time:$('f_time').value,yearly:$('f_year').checked,note:$('f_note').value.trim()};
    if(!v.title||!okDate(v.date))return false;if(v.end&&v.end<=v.date)v.end='';
    const go=()=>savePlan(id||'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),v,'บันทึกแผนแล้ว');
    if(S.mode==='demo'&&!id){real(go);return 'keep'}go()},id?()=>savePlan(id,null,'ลบแผนแล้ว'):null);
+  const forWho=()=>{const T=w?SOLO:TYPE,had=dlg.querySelector('[name=f_type]:checked')?.value||p.type,ty=T[had]?had:id&&w===(p.who||'')?'other':Object.keys(T)[0],sug=id?[]:runsOf(today(),90,w?d=>free(w,d):both).slice(0,5);
+   $('f_hint').textContent=w?'เห็นได้ทั้งสองคน แต่แยกจากแผนคู่':'';$('f_hint').hidden=!w;
+   $('f_what').textContent=w?'จะทำอะไร':'จะทำอะไรกัน';$('f_title').placeholder=w?'เช่น หาหมอฟัน ไปเที่ยวกับเพื่อน':'เช่น ดูหนัง ไปเชียงใหม่';
+   $('f_types').innerHTML=Object.entries(T).map(([k,l])=>`<label><input type="radio" name="f_type" value="${k}" ${k===ty?'checked':''}><span>${kimg(ART[k],'s')}${l}</span></label>`).join('');
+   $('f_sug').hidden=!sug.length;$('f_sug').innerHTML=sug.length?`${w?'วันที่'+esc(nmT(w))+'หยุด':'วันที่หยุดตรงกัน'}<div class="chips">${sug.map(r=>`<button type="button" data-pick="${r.s},${r.e}">${span(r.s,r.e)}</button>`).join('')}</div>`:''};
+  forWho();$('f_who').onchange=e=>{w=e.target.value;forWho()};
  },
  setup(dr){ // dr = unsaved draft carried through the dressing room
   if(!dr)S.base=structuredClone(S.me||{});
@@ -1015,7 +1040,7 @@ const PAGES={
  room:all=>[gduo('hug','hug'),'เชื่อมสองเครื่องเข้าด้วยกัน',(ROOM.code&&!all?'':'<div class="who"><strong>คนที่เปิดห้อง</strong><ol class="gn sm"><li>ใส่รหัสเริ่มต้น</li><li>เก็บกุญแจกู้คืนที่ขึ้นมา เผื่อเปลี่ยนเครื่อง</li><li>ตั้งชื่อและเลือกตัวละครของทั้งคู่</li><li>ส่งรหัสเชิญให้แฟน</li></ol></div>')+`<div class="who"><strong>คนที่ได้รหัสจากแฟน</strong><ol class="gn sm"><li>ใส่รหัสเชิญ ใช้ได้ 24 ชั่วโมง</li><li>เลือกว่าเครื่องนี้เป็นของใคร</li></ol></div>`],
  days:()=>[gduo('',''),'ลงวันทำงานและวันหยุด',gl([['n-calendar','แตะวันในหน้าปฏิทิน','เลือกทำงาน หยุด หรือลา แล้วใส่เวลาทำงานได้'],['s-star','ลงหลายวันพร้อมกัน','แตะ "ลงหลายวัน" เลือกชนิด แล้วแตะวันไปเรื่อยๆ'],['k-clock','ตั้งเวลาทำงานเอง','แตะรูปนาฬิกาในหน้าปฏิทิน เช่น <span style="display:inline;white-space:nowrap">10:00-20:00</span>']])],
  photo:()=>['<div class="gs"><img class="big" src="a/n-photo.webp" alt="" width="120" height="120"></div>','ให้ AI อ่านตารางจากรูป','<ol class="gn"><li>เปิดหน้า <b>ใส่จากรูป</b> เลือกรูปตาราง และเลือกว่าเป็นของใคร</li><li>แตะ <b>อ่านตารางให้เลย</b> แล้วรอราวหนึ่งนาที</li><li>ตรวจวันให้ตรงกับรูป โดยเฉพาะวันที่มีกรอบแดง แตะเพื่อแก้ได้</li><li>แตะ <b>บันทึกลงปฏิทิน</b></li></ol>'],
- match:()=>['<div class="gs"><div class="fort g3">'+[['A',face('a'),nm('a')],['B',face('b'),nm('b')],['ging',face('a')+face('b'),'ทั้งคู่']].map(([c,f,l])=>`<span class="gd ${c}"><b>${esc(l)}</b><small>หยุด</small><div>${f}</div></span>`).join('')+'</div></div>','วันหยุดที่ตรงกันและแผน',gl([['s-heart','ลายตารางสีชมพูคือหยุดตรงกัน','ดูสองอาทิตย์ข้างหน้าได้ที่หน้า "เรา"'],['n-plans','แตะ "เพิ่มแผน"','แผนที่ใกล้ที่สุดจะนับถอยหลังบนหน้าแรก']])],
+ match:()=>['<div class="gs"><div class="fort g3">'+[['A',face('a'),nm('a')],['B',face('b'),nm('b')],['ging',face('a')+face('b'),'ทั้งคู่']].map(([c,f,l])=>`<span class="gd ${c}"><b>${esc(l)}</b><small>หยุด</small><div>${f}</div></span>`).join('')+'</div></div>','วันหยุดที่ตรงกันและแผน',gl([['s-heart','ลายตารางสีชมพูคือหยุดตรงกัน','ดูสองอาทิตย์ข้างหน้าได้ที่หน้า "เรา"'],['n-plans','แตะ "เพิ่มแผน"','แผนที่ใกล้ที่สุดจะนับถอยหลังบนหน้าแรก'],['s-cafe','ธุระหรือนัดของคนเดียว','เลือกชื่อที่ "แผนของใคร" แล้วจะแยกไปอยู่ใน "แผนส่วนตัว"']])],
  talk:()=>[gduo('shy','love'),'บอกความรู้สึกถึงกัน',gl([['s-heart','แตะตัวละครบนหน้าแรก','เลือกอารมณ์ พิมพ์ข้อความหรืออีโมจิ แล้วกดส่ง'],['n-set','แต่งตัวละคร','แตะรูปตั้งค่ามุมขวาบน เปลี่ยนสายพันธุ์ ของตกแต่ง และสีได้'],['n-home','เปิดคู่มือนี้อีกครั้ง','อยู่ในหน้าตั้งค่าเดียวกัน']])],
  bell:()=>[gduo('wow','happy'),'แจ้งเตือนเมื่อมีอะไรใหม่','<ol class="gn"><li>แตะรูปตั้งค่ามุมขวาบน แล้วแตะ <b>การแจ้งเตือน</b><small>บน iPhone ต้องเปิดแอปจากไอคอนบนหน้าจอโฮม</small></li><li>เลือกว่าเครื่องนี้ของใคร แล้วแตะ <b>เปิดแจ้งเตือน</b></li><li>เมื่อเครื่องถาม ให้แตะ <b>อนุญาต</b></li><li>ให้แฟนทำแบบเดียวกันในเครื่องของตัวเอง</li></ol><p class="muted small">เลือกได้ว่าจะให้บอกเรื่องไหน และซ่อนข้อความบนหน้าจอล็อกได้</p>']};
 const TOPICS=[['install','s-star','เพิ่มลงหน้าจอโฮม'],['room','s-heart','เปิดห้องและชวนแฟน'],['days','n-calendar','ลงวันทำงานและวันหยุด'],['photo','n-photo','ให้ AI อ่านตารางจากรูป'],['match','n-plans','วันหยุดที่ตรงกันและแผน'],['talk','n-home','ข้อความและตัวละคร'],['bell','k-clock','แจ้งเตือนบนมือถือ']];
@@ -1164,7 +1189,7 @@ function route(){const v=['home','calendar','photo','plans'].includes(location.h
   document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
 addEventListener('hashchange',route);
 if(navigator.maxTouchPoints>1)document.addEventListener('gesturestart',e=>e.preventDefault()); // older iPhones: no pinch zoom
-document.addEventListener('click',e=>{const b=e.target.closest('[data-day],[data-plan],[data-talk],#allTalk');if(!b)return;if(b.id==='allTalk')open_('talks');else if('talk' in b.dataset){if(S.mode==='load'||S.mode==='wait')return toast('กำลังเปิดข้อมูล รอสักครู่');open_('talk',[b.dataset.talk])}else if('plan' in b.dataset)open_('plan',[b.dataset.plan]);else open_('day',b.dataset.day)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-day],[data-plan],[data-talk],#allTalk');if(!b)return;if(b.id==='allTalk')open_('talks');else if('talk' in b.dataset){if(S.mode==='load'||S.mode==='wait')return toast('กำลังเปิดข้อมูล รอสักครู่');open_('talk',[b.dataset.talk])}else if('plan' in b.dataset)open_('plan',[b.dataset.plan,'',b.dataset.who||'']);else open_('day',b.dataset.day)});
 $('grid').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const d=b.dataset.c;
   if(!S.paint)return open_('day',d);saveDays(S.pw,{[d]:{s:S.pk,t:S.pk==='work'?S.pt||S.days[S.pw][d]?.t:''}});$('grid').querySelector(`[data-c="${d}"]`)?.focus({preventScroll:true})};
 $('prev').onclick=()=>{S.ym=ymAdd(S.ym,-1);cal()};$('next').onclick=()=>{S.ym=ymAdd(S.ym,1);cal()};$('toToday').onclick=()=>{S.ym=today().slice(0,7);cal()};
