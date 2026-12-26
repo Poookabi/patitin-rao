@@ -27,12 +27,13 @@ async function pull(full){
 async function flush(){
   if(busy||!me)return;busy=true;let n=0;
   while(out.length){const o=out[0];
-    let r;try{r=await rpc('push',{token:me.token,path:o.p,data:o.d??null,how:o.how});n++}
+    let r;try{r=await rpc('push',{token:me.token,path:o.p,data:o.d??null,how:o.how,by:mine()});n++}
     catch(e){if(e.code==='offline'){setTimeout(flush,6000);break}
       if(e.code==='signed_out'){gone();break}
       out.shift();save();lastFull=0;window.ROOM.say?.(e.code==='too_big'||e.code==='full'?'ที่เก็บข้อมูลเต็มแล้ว':'บันทึกไม่สำเร็จ ลองอีกครั้ง');continue}
     out.shift();if(!(r?.v<=v))apply(docs,o);save()} // already pulled back, maybe with a newer change on top: leave that alone
   busy=false;fire();if(n||!lastFull)pull()}
+const mine=()=>{try{return localStorage.getItem('our-me')||''}catch{return ''}}; // whose phone this is, so the other one hears who changed what
 const put=(p,how,d)=>{out.push({p,how,d:d&&structuredClone(d)});save();fire();flush();return Promise.resolve()};
 function gone(){me=null;keep(ID,null);keep(DATA,null);keep('our-read',null);try{sessionStorage.setItem('our-gone','1')}catch{}location.reload()}
 

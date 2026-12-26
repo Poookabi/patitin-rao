@@ -352,6 +352,7 @@ body[data-v=calendar][data-paint] nav{display:none}body[data-v=calendar][data-pa
 .gl{list-style:none;margin:0;padding:0;display:grid;gap:14px}.gl li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center}.gl b,.gl span{display:block}.gl span{line-height:1.45}
 .gn{list-style:none;counter-reset:n;margin:0;padding:0;display:grid;gap:12px}.gn li{counter-increment:n;position:relative;padding-left:42px;min-height:30px}.gn li::before{content:counter(n);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--a);color:#26364f;font:600 16px/30px var(--head);text-align:center}.gn small{display:block;font-size:14px;color:var(--muted)}.gn.sm{gap:8px}
 .app{display:grid;justify-items:center;gap:6px;font-size:15px;font-weight:600;color:#2c3f5e}.app img{border-radius:20px;box-shadow:0 6px 18px #2c3f5e40}[data-t=night] .app{color:#f4f2ff}
+.ticks{display:grid;gap:2px}.tick{display:flex;align-items:center;gap:12px;min-height:46px;font-weight:400}.tick input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--us)}.tick small{display:block;font-size:14px;color:var(--muted)}
 .big{object-fit:contain}.g3{display:flex;gap:10px;margin:0!important}.gd{display:flex;flex-direction:column;align-items:center;width:88px;height:112px;padding-top:8px;border-radius:16px;overflow:hidden;line-height:1.3}.gd b{font-size:15px;max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gd small{font-size:14px}.gd .fc{width:50px!important}.gd.ging .fc{width:40px!important}
 .gt{display:grid;gap:10px}.gt button{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;text-align:left;font-weight:600;background:var(--card);border-radius:18px;padding:8px 14px}
 .who a.btn{text-decoration:none}
@@ -845,14 +846,14 @@ const OPEN={
   const grab=()=>{for(const w of ['a','b'])m[w].name=$('n_'+w).value.trim();m.since=$('f_since').value};
   const who=(w,l)=>`<div class="who me"><button type="button" data-dress="${w}" aria-label="แต่งตัวละคร${l}">${pal(m[w],w)}</button><div class="form"><label class="f"><span class="row"><span class="dot" style="--c:var(--${w})"></span>${l}</span><input id="n_${w}" required maxlength="24" value="${esc(m[w].name)}" placeholder="ชื่อเล่น"></label><button type="button" class="btn soft" data-dress="${w}">แต่งตัวละคร</button></div></div>`;
   show(`<h2>คู่ของเรา</h2>${who('a','คนที่หนึ่ง')}${who('b','คนที่สอง')}<label class="f">คบกันตั้งแต่<small>ใช้นับวันและวันครบรอบ เว้นว่างได้</small><input type="date" id="f_since" max="${today()}" value="${esc(m.since)}"></label>
-  ${S.mode==='db'?'<div class="row"><button type="button" class="btn soft" id="r_inv">ชวนแฟน หรือเพิ่มเครื่อง</button><button type="button" class="btn soft" id="r_dev">เครื่องและกุญแจกู้คืน</button><button type="button" class="btn soft" id="r_guide">คู่มือการใช้งาน</button></div>':''}`,()=>{
+  ${S.mode==='db'?'<div class="row"><button type="button" class="btn soft" id="r_inv">ชวนแฟน หรือเพิ่มเครื่อง</button><button type="button" class="btn soft" id="r_dev">เครื่องและกุญแจกู้คืน</button><button type="button" class="btn soft" id="r_bell">การแจ้งเตือน</button><button type="button" class="btn soft" id="r_guide">คู่มือการใช้งาน</button></div>':''}`,()=>{
    grab();if(!m.a.name||!m.b.name)return false;const fresh=S.mode==='demo';
    if(S.mode==='demo'){const ex=S.sh?demo().me.shifts.map(x=>JSON.stringify(cleanSh([x])[0])):[],own=S.sh?S.me.shifts.filter(x=>!ex.includes(JSON.stringify(x))):[];
     S.mode=db?'db':'local';S.days={a:{},b:{}};S.plans={};S.st={};S.talk=[];S.me={a:m.a,b:m.b,since:m.since};if(own.length)S.me.shifts=cleanSh({...shMap(DEFS),...shMap(own)});
     write('couple/main',{...S.me,...(own.length?{shifts:shMap(S.me.shifts)}:{})})}
    else{const ch={};for(const k of ['a','b','since'])if(JSON.stringify(m[k])!==JSON.stringify(S.base?.[k]))ch[k]=m[k];S.me={...S.me,...ch};if(Object.keys(ch).length)write('couple/main',ch,'merge')}
    segs();draw();banner();const f=after;after=null;if(f)f();else if(fresh){open_('invite');return 'keep'}else toast('บันทึกแล้ว')});
-  if(S.mode==='db'){$('r_inv').onclick=()=>open_('invite');$('r_dev').onclick=()=>open_('devices');$('r_guide').onclick=()=>open_('help')}
+  if(S.mode==='db'){$('r_inv').onclick=()=>open_('invite');$('r_dev').onclick=()=>open_('devices');$('r_guide').onclick=()=>open_('help');$('r_bell').onclick=()=>open_('bell')}
   dlg.querySelectorAll('[data-dress]').forEach(b=>b.onclick=()=>{grab();open_('look',[b.dataset.dress,m[b.dataset.dress],m])});
  },
  look(arg){ // dressing room: [who, look draft, setup draft or null]
@@ -1011,8 +1012,9 @@ const PAGES={
  days:()=>[gduo('',''),'ลงวันทำงานและวันหยุด',gl([['n-calendar','แตะวันในหน้าปฏิทิน','เลือกทำงาน หยุด หรือลา แล้วใส่เวลาทำงานได้'],['s-star','ลงหลายวันพร้อมกัน','แตะ "ลงหลายวัน" เลือกชนิด แล้วแตะวันไปเรื่อยๆ'],['k-clock','ตั้งเวลาทำงานเอง','แตะรูปนาฬิกาในหน้าปฏิทิน เช่น <span style="display:inline;white-space:nowrap">10:00-20:00</span>']])],
  photo:()=>['<div class="gs"><img class="big" src="a/n-photo.webp" alt="" width="120" height="120"></div>','ให้ AI อ่านตารางจากรูป','<ol class="gn"><li>เปิดหน้า <b>ใส่จากรูป</b> เลือกรูปตาราง และเลือกว่าเป็นของใคร</li><li>แตะ <b>อ่านตารางให้เลย</b> แล้วรอราวหนึ่งนาที</li><li>ตรวจวันให้ตรงกับรูป โดยเฉพาะวันที่มีกรอบแดง แตะเพื่อแก้ได้</li><li>แตะ <b>บันทึกลงปฏิทิน</b></li></ol>'],
  match:()=>['<div class="gs"><div class="fort g3">'+[['A',face('a'),nm('a')],['B',face('b'),nm('b')],['ging',face('a')+face('b'),'ทั้งคู่']].map(([c,f,l])=>`<span class="gd ${c}"><b>${esc(l)}</b><small>หยุด</small><div>${f}</div></span>`).join('')+'</div></div>','วันหยุดที่ตรงกันและแผน',gl([['s-heart','ลายตารางสีชมพูคือหยุดตรงกัน','ดูสองอาทิตย์ข้างหน้าได้ที่หน้า "เรา"'],['n-plans','แตะ "เพิ่มแผน"','แผนที่ใกล้ที่สุดจะนับถอยหลังบนหน้าแรก']])],
- talk:()=>[gduo('shy','love'),'บอกความรู้สึกถึงกัน',gl([['s-heart','แตะตัวละครบนหน้าแรก','เลือกอารมณ์ พิมพ์ข้อความหรืออีโมจิ แล้วกดส่ง'],['n-set','แต่งตัวละคร','แตะรูปตั้งค่ามุมขวาบน เปลี่ยนสายพันธุ์ ของตกแต่ง และสีได้'],['n-home','เปิดคู่มือนี้อีกครั้ง','อยู่ในหน้าตั้งค่าเดียวกัน']])]};
-const TOPICS=[['install','s-star','เพิ่มลงหน้าจอโฮม'],['room','s-heart','เปิดห้องและชวนแฟน'],['days','n-calendar','ลงวันทำงานและวันหยุด'],['photo','n-photo','ให้ AI อ่านตารางจากรูป'],['match','n-plans','วันหยุดที่ตรงกันและแผน'],['talk','n-home','ข้อความและตัวละคร']];
+ talk:()=>[gduo('shy','love'),'บอกความรู้สึกถึงกัน',gl([['s-heart','แตะตัวละครบนหน้าแรก','เลือกอารมณ์ พิมพ์ข้อความหรืออีโมจิ แล้วกดส่ง'],['n-set','แต่งตัวละคร','แตะรูปตั้งค่ามุมขวาบน เปลี่ยนสายพันธุ์ ของตกแต่ง และสีได้'],['n-home','เปิดคู่มือนี้อีกครั้ง','อยู่ในหน้าตั้งค่าเดียวกัน']])],
+ bell:()=>[gduo('wow','happy'),'แจ้งเตือนเมื่อมีอะไรใหม่','<ol class="gn"><li>แตะรูปตั้งค่ามุมขวาบน แล้วแตะ <b>การแจ้งเตือน</b><small>บน iPhone ต้องเปิดแอปจากไอคอนบนหน้าจอโฮม</small></li><li>เลือกว่าเครื่องนี้ของใคร แล้วแตะ <b>เปิดแจ้งเตือน</b></li><li>เมื่อเครื่องถาม ให้แตะ <b>อนุญาต</b></li><li>ให้แฟนทำแบบเดียวกันในเครื่องของตัวเอง</li></ol><p class="muted small">เลือกได้ว่าจะให้บอกเรื่องไหน และซ่อนข้อความบนหน้าจอล็อกได้</p>']};
+const TOPICS=[['install','s-star','เพิ่มลงหน้าจอโฮม'],['room','s-heart','เปิดห้องและชวนแฟน'],['days','n-calendar','ลงวันทำงานและวันหยุด'],['photo','n-photo','ให้ AI อ่านตารางจากรูป'],['match','n-plans','วันหยุดที่ตรงกันและแผน'],['talk','n-home','ข้อความและตัวละคร'],['bell','k-clock','แจ้งเตือนบนมือถือ']];
 Object.assign(OPEN,{
  guide([l,i,from]){ // l: page names; from: opened out of the list of topics
   const k=l[i],[top,h,body]=PAGES[k](from),last=i===l.length-1;
@@ -1095,12 +1097,57 @@ ROOM.byHand=(q,{signal})=>new Promise((yes,no)=>{
 { // pick up where a reload left off
  const n=upNext();let gone=null;try{gone=sessionStorage.getItem('our-gone');sessionStorage.removeItem('our-gone')}catch{}
  const go=setInterval(()=>{if(S.mode==='load'||S.mode==='wait')return;clearInterval(go);
-  if(gone)toast('เครื่องนี้ออกจากห้องแล้ว');
+  if(gone){toast('เครื่องนี้ออกจากห้องแล้ว');dropBell().catch(()=>{})}
   if(!ROOM.on())return gone||seen('a')?ROOM.code&&open_('start'):firstTime();
   if(ROOM.code){ROOM.code='';toast('เครื่องนี้อยู่ในห้องแล้ว')}
   if(S.mode==='demo'&&n)open_('setup');else if(n==='who')open_('who');
   else{const x=S.mode==='db'&&asked();if(x){S.rw=x.w==='b'?'b':'a';$('rName').value=x.n;$('rHint').value=x.h;segs();location.hash='photo';route();readBy(true);setTimeout(()=>$('b_ans')?.scrollIntoView({block:'center'}),300)}else asked(null)}},120)}
 
+/* ---- notifications on this phone (standalone site only) ---- */
+const BELL=[['talk','ข้อความและอารมณ์'],['days','แก้ตารางทำงาน'],['plans','เพิ่ม แก้ หรือลบแผน'],['near','เตือนคืนก่อนวันหยุดที่ตรงกันและวันที่มีแผน']];
+const canBell=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const bell=v=>{try{if(v!==undefined)v?localStorage.setItem('our-bell',JSON.stringify(v)):localStorage.removeItem('our-bell');return JSON.parse(localStorage.getItem('our-bell'))}catch{return null}}; // what this phone asked for: {who,talk,days,plans,near,hide,at}
+const swReg=async()=>{await navigator.serviceWorker.register('sw.js');return navigator.serviceWorker.ready};
+const keyOf=s=>{const b=s.options?.applicationServerKey;return b?btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''):''};
+async function subscribe(key){const p=(await swReg()).pushManager;let s=await p.getSubscription();
+ if(s&&keyOf(s)&&keyOf(s)!==key){await s.unsubscribe();s=null}
+ return s||p.subscribe({userVisibleOnly:true,applicationServerKey:key})}
+async function sendBell(v,key){const s=(await subscribe(key||(await ROOM.ask('notify')).key)).toJSON();
+ await ROOM.ask('notify',{sub:{endpoint:s.endpoint,keys:s.keys},who:v.who,prefs:v});return bell({...v,ep:s.endpoint,at:Date.now()})}
+async function dropBell(){bell(null);const r=await navigator.serviceWorker?.getRegistration();await (await r?.pushManager?.getSubscription())?.unsubscribe()}
+const bellWhy=e=>e?.name==='NotAllowedError'?'เครื่องนี้ยังไม่อนุญาตการแจ้งเตือน':e?.name==='AbortError'||e?.name==='NotSupportedError'?'เบราว์เซอร์นี้เปิดแจ้งเตือนไม่ได้':why(e);
+Object.assign(OPEN,{
+ bell(msg){
+  const v=bell()||{who:mine(),talk:1,days:1,plans:1,near:1,hide:0},ok=canBell(),no=ok&&Notification.permission==='denied',on=ok&&!no&&Notification.permission==='granted'&&!!bell();
+  const tick=(k,l,s)=>`<label class="tick"><input type="checkbox" data-b="${k}" ${v[k]?'checked':''}><span>${l}${s?`<small>${s}</small>`:''}</span></label>`;
+  const head='<h2 tabindex="-1">การแจ้งเตือน</h2>';let key='';
+  if(ROOM.phone&&!ROOM.home){show(head+'<p>บน iPhone แจ้งเตือนได้เมื่อเปิดแอปจากไอคอนบนหน้าจอโฮม</p><div class="row"><button type="button" class="btn" id="n_home">ดูวิธีเพิ่ม</button></div>',null);$('n_home').onclick=()=>open_('guide',[['install'],0,1]);return}
+  if(!ok){show(head+`<p>${ROOM.phone?'iPhone เครื่องนี้ต้องอัปเดตเป็น iOS 16.4 ขึ้นไปก่อน จึงจะเปิดแจ้งเตือนได้':'เบราว์เซอร์นี้เปิดแจ้งเตือนไม่ได้ ลองเปิดเว็บนี้ใน Chrome'}</p>`,null);return}
+  if(no){show(head+`<p>เครื่องนี้ปิดการแจ้งเตือนของแอปไว้</p><p class="muted">${ROOM.phone?'เปิดแอปการตั้งค่าของ iPhone แตะ "การแจ้งเตือน" เลือก "ปฏิทินของเรา" แล้วเปิดสวิตช์ "อนุญาตการแจ้งเตือน"':'เปิดการตั้งค่าของเว็บนี้ในเบราว์เซอร์ แล้วเปลี่ยนการแจ้งเตือนเป็นอนุญาต'}</p>`,null);return}
+  show(`${head}<p>${on?'เปิดอยู่บนเครื่องนี้':'เมื่ออีกคนแก้ปฏิทินหรือส่งข้อความ เครื่องนี้จะเด้งบอก แม้ปิดแอปอยู่'}</p>
+  <div class="f">เครื่องนี้ของใคร<span class="seg" role="radiogroup" aria-label="เครื่องนี้ของใคร">${seg('n_w',people(),v.who)}</span></div>
+  <div class="f">บอกเรื่องอะไรบ้าง<div class="ticks">${BELL.map(([k,l])=>tick(k,l,k==='near'?'ตอน 2 ทุ่ม':'')).join('')}</div></div>
+  <div class="ticks">${tick('hide','ซ่อนข้อความบนหน้าจอล็อก','จะขึ้นแค่ว่า มีอะไรใหม่ในปฏิทิน')}</div>
+  <p id="n_why" class="${msg?'muted':'bad'}" role="status">${msg||''}</p>
+  <div class="row">${on?'<button type="button" class="btn soft" id="n_try">ลองส่งแจ้งเตือน</button><button type="button" class="btn soft" id="n_off">เลิกแจ้งเตือน</button>':'<button type="button" class="btn" id="n_on">เปิดแจ้งเตือน</button>'}</div>`,null);
+  const y=(t,bad=1)=>{const e=$('n_why');if(e){e.className=bad?'bad':'muted';e.textContent=t}},grab=()=>{v.who=dlg.querySelector('[name=n_w]:checked')?.value||'';dlg.querySelectorAll('[data-b]').forEach(c=>v[c.dataset.b]=c.checked?1:0);return v};
+  ROOM.ask('notify').then(r=>{key=r.key;if(on&&!r.on&&$('n_try'))sendBell(grab(),key).catch(()=>{})}).catch(()=>{});
+  const test=()=>ROOM.ask('notifytest').then(r=>r.status===201||r.status===200?'ส่งแล้ว ถ้าไม่เด้งในหนึ่งนาที ดูว่าโหมดโฟกัสเปิดอยู่ไหม':r.status===429?'เพิ่งส่งไป รอสักครู่แล้วลองใหม่':Promise.reject());
+  if(on){
+   let t;dlg.firstChild.onchange=()=>{grab();if(!v.who)return;bell(v);clearTimeout(t);t=setTimeout(()=>sendBell(v,key).then(()=>y('บันทึกแล้ว',0)).catch(e=>y(bellWhy(e))),400)};
+   $('n_try').onclick=e=>{const b=e.currentTarget;b.disabled=true;y('กำลังส่ง',0);test().then(t=>y(t,0)).catch(()=>y('ส่งไม่สำเร็จ ลองปิดแล้วเปิดใหม่')).finally(()=>b.disabled=false)};
+   $('n_off').onclick=e=>{e.currentTarget.disabled=true;ROOM.ask('notify',{sub:null}).then(dropBell).then(()=>{toast('เลิกแจ้งเตือนบนเครื่องนี้แล้ว');open_('bell')}).catch(e=>{y(why(e));$('n_off').disabled=false})}}
+  else $('n_on').onclick=async e=>{const b=e.currentTarget;grab();if(!v.who)return y('เลือกก่อนว่าเครื่องนี้ของใคร');b.disabled=true;y('',0);
+   try{if(await Notification.requestPermission()!=='granted')throw{name:'NotAllowedError'}
+    await sendBell(v,key);mine(v.who);seen('n',1);const m=await test().catch(()=>'เปิดแล้ว แต่ส่งข้อความทดสอบไม่สำเร็จ');if(cur?.k==='bell')open_('bell',m==='เปิดแล้ว แต่ส่งข้อความทดสอบไม่สำเร็จ'?m:'เปิดแล้ว กำลังส่งข้อความแรกมาที่เครื่องนี้')}
+   catch(e){if(Notification.permission==='denied')return open_('bell');b.disabled=false;y(bellWhy(e))}}}});
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{const g=e.data?.go;if(/^(home|calendar|plans)$/.test(g||'')){if(dlg.open&&!dlg.querySelector('input:not([type=radio]):not([type=checkbox]),textarea'))close_();location.hash=g}});
+{ // phones sometimes change the address they are reached at: check at each start. And offer it once, when the guide is out of the way
+ let calm=0,did=0;const t=setInterval(()=>{if(S.mode!=='db')return;
+  if(!did){did=1;const v=bell();if(v&&canBell()&&Notification.permission==='granted')navigator.serviceWorker.getRegistration().then(r=>r?.pushManager.getSubscription()).then(s=>{if(!s||s.endpoint!==v.ep||Date.now()-v.at>6048e5)return sendBell(v)}).catch(()=>{})}
+  if(bell()||seen('n')||!canBell()||Notification.permission!=='default'||ROOM.phone&&!ROOM.home)return clearInterval(t);
+  if(!seen('b')||dlg.open||S.paint||document.hidden){calm=0;return}
+  if(++calm>8){clearInterval(t);seen('n',1);open_('bell')}},500)}
 
 /* ---- wiring ---- */
 function draw(){sky();if(!S.photo)photoUI();home();cal();planView()}
