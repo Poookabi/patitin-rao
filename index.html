@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="ปฏิทินของเรา"><meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="app-180.png"><link rel="icon" sizes="48x48" href="app-48.png"><link rel="icon" sizes="192x192" href="app-192.png">
 <script src="room.js"></script>
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Mali:wght@600;700&display=swap">
 <style>
@@ -27,7 +27,11 @@ body{margin:0;background:var(--bg) url(a/paper.webp) 0 0/240px;color:var(--ink);
 h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.35;text-wrap:balance}
 h2{font-size:clamp(23px,3vw,30px)}h3{font-size:19px}
 button,input,textarea,select{font:inherit;color:inherit}
-a,button,label,input{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+/* moves like an app: scrolls, never zooms, does not bounce, and a long press selects nothing but real text */
+html{touch-action:pan-x pan-y;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a,button,label,input{-webkit-tap-highlight-color:transparent;touch-action:pan-x pan-y}
+a,img,button,summary,nav,header,.seg,.d,.pal{-webkit-touch-callout:none}img,button,summary,nav,header,label{-webkit-user-select:none;user-select:none}
+@media(pointer:coarse){html:has(dialog[open]){overflow:hidden}}
 button{cursor:pointer;border:0;background:none;min-height:44px}
 :focus-visible{outline:3px solid var(--btn);outline-offset:2px}
 .wrap{max-width:1160px;margin:auto;padding-inline:max(4vw,16px)}
@@ -132,9 +136,9 @@ nav a[aria-current]{color:var(--ink);background:var(--tint)}nav .ic{transition:t
 .fly .s{position:absolute;bottom:18%;animation:rise 2.6s ease-out both}
 @media(max-width:699px){
 /* phones: the text takes its own height and then keeps clear room for the bubbles and characters, whatever the screen height */
-.hero{container-type:inline-size;height:auto;min-height:clamp(560px,calc(100dvh - 12px),780px);display:flex;flex-direction:column}
+.hero{container-type:inline-size;height:auto;min-height:clamp(560px,calc(100svh - 12px),780px);display:flex;flex-direction:column}
 .sky{position:relative;inset:auto;margin:64px 16px 0;--W:100cqw;padding-bottom:calc(var(--W)*(.720 + var(--tall,0)) + 62px + max(72px,17cqw))}
-body:has(#note:not([hidden])) .hero{min-height:clamp(560px,calc(100dvh - 66px),780px)}
+body:has(#note:not([hidden])) .hero{min-height:clamp(560px,calc(100svh - 66px),780px)}
 .hero:has(.pal.tl){--tall:.077}
 .pals{--W:100cqw}
 .tick .dd b{font-size:104px}.say{margin-top:8px}.bub span{-webkit-line-clamp:2}}
@@ -359,7 +363,7 @@ body[data-v=calendar][data-paint] nav{display:none}body[data-v=calendar][data-pa
 .how{margin:0 0 20px;padding:0 18px;max-width:760px}.how[open]{padding-bottom:18px}.how summary{display:flex;justify-content:space-between;align-items:center;min-height:52px;font-weight:600;cursor:pointer;list-style:none}.how summary::-webkit-details-marker{display:none}.how[open] summary svg{transform:rotate(180deg)}.how .gn{margin:14px 0}.how a{color:inherit;display:inline-block;padding:6px 0}
 @media(max-width:640px) and (max-height:700px){.gs{height:140px}.duo2 .ch{height:132px}}
 /* the web host's badge sits in the bottom corner on its free plan: keep the menu clear of it */
-@media(max-width:900px){body:has(#nl-badge-frame){padding-bottom:156px}body:has(#nl-badge-frame) nav{bottom:calc(60px + env(safe-area-inset-bottom)*.4)}body:has(#nl-badge-frame) #toast,body:has(#nl-badge-frame) #toast:popover-open{bottom:148px}body[data-paint]:has(#nl-badge-frame){padding-bottom:300px}body[data-paint]:has(#nl-badge-frame) #toast:popover-open{bottom:318px}body:has(#nl-badge-frame) .hero{min-height:clamp(540px,calc(100dvh - 60px),730px)}body:has(#nl-badge-frame):has(#note:not([hidden])) .hero{min-height:clamp(540px,calc(100dvh - 114px),730px)}body:has(#nl-badge-frame) .paint{bottom:58px;border-radius:26px}}
+@media(max-width:900px){body:has(#nl-badge-frame){padding-bottom:156px}body:has(#nl-badge-frame) nav{bottom:calc(60px + env(safe-area-inset-bottom)*.4)}body:has(#nl-badge-frame) #toast,body:has(#nl-badge-frame) #toast:popover-open{bottom:148px}body[data-paint]:has(#nl-badge-frame){padding-bottom:300px}body[data-paint]:has(#nl-badge-frame) #toast:popover-open{bottom:318px}body:has(#nl-badge-frame) .hero{min-height:clamp(540px,calc(100svh - 60px),730px)}body:has(#nl-badge-frame):has(#note:not([hidden])) .hero{min-height:clamp(540px,calc(100svh - 114px),730px)}body:has(#nl-badge-frame) .paint{bottom:58px;border-radius:26px}}
 </style>
 </head>
 <body data-v="home">
@@ -1159,9 +1163,10 @@ function route(){const v=['home','calendar','photo','plans'].includes(location.h
   for(const x of ['home','calendar','photo','plans'])$('v-'+x).hidden=x!==v;
   document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
 addEventListener('hashchange',route);
+if(navigator.maxTouchPoints>1)document.addEventListener('gesturestart',e=>e.preventDefault()); // older iPhones: no pinch zoom
 document.addEventListener('click',e=>{const b=e.target.closest('[data-day],[data-plan],[data-talk],#allTalk');if(!b)return;if(b.id==='allTalk')open_('talks');else if('talk' in b.dataset){if(S.mode==='load'||S.mode==='wait')return toast('กำลังเปิดข้อมูล รอสักครู่');open_('talk',[b.dataset.talk])}else if('plan' in b.dataset)open_('plan',[b.dataset.plan]);else open_('day',b.dataset.day)});
 $('grid').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const d=b.dataset.c;
-  if(!S.paint)return open_('day',d);saveDays(S.pw,{[d]:{s:S.pk,t:S.pk==='work'?S.pt||S.days[S.pw][d]?.t:''}});$('grid').querySelector(`[data-c="${d}"]`)?.focus()};
+  if(!S.paint)return open_('day',d);saveDays(S.pw,{[d]:{s:S.pk,t:S.pk==='work'?S.pt||S.days[S.pw][d]?.t:''}});$('grid').querySelector(`[data-c="${d}"]`)?.focus({preventScroll:true})};
 $('prev').onclick=()=>{S.ym=ymAdd(S.ym,-1);cal()};$('next').onclick=()=>{S.ym=ymAdd(S.ym,1);cal()};$('toToday').onclick=()=>{S.ym=today().slice(0,7);cal()};
 let sx=null;const wall=document.querySelector('.wall'); // swipe the month sideways on a phone
 wall.addEventListener('touchstart',e=>{const t=e.touches[0];sx=e.touches.length>1||e.target.closest('.paint')?null:[t.clientX,t.clientY,Date.now()]},{passive:true});
